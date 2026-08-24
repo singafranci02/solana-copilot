@@ -49,7 +49,13 @@ def main() -> None:
         """SELECT tc.rowid rid, tc.token_mint m, tc.member_addresses ma,
                   tc.supply_pct_at_graduation p, ge.bc_top_holders_json j
            FROM team_clusters tc JOIN graduation_events ge USING(token_mint)
-           WHERE tc.supply_pct_at_graduation > 100""").fetchall()
+           -- >102, NOT >100. Rows between 100 and 102 sit inside the documented
+           -- SUPPLY_READ_SKEW_MAX tolerance (holder reads and the supply read are
+           -- separate calls, so a small burn between them shows as fractional
+           -- over-allocation). "Repairing" those against supply-NOW pushed two
+           -- passing rows INTO failure -- 101.7% -> 118.6% and 100.9% -> 107.1%.
+           -- Only touch rows that are actually impossible.
+           WHERE tc.supply_pct_at_graduation > 102""").fetchall()
     if not rows:
         print("no impossible supply_pct rows")
         conn.close()

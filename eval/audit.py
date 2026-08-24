@@ -256,11 +256,38 @@ def stage_data(conn) -> list[Check]:
     # far below anything the check exists to catch and is not a loosening toward
     # green.
     SUPPLY_READ_SKEW_MAX = 102.0
-    over = conn.execute("SELECT COUNT(*) FROM team_clusters "
-                        "WHERE supply_pct_at_graduation > ?",
-                        (SUPPLY_READ_SKEW_MAX,)).fetchone()[0]
-    out.append(Check("data", "no team supply_pct > 102% (pool counted as holder)",
-                     over == 0, f"{over} impossible rows"))
+    # SCOPED TO CLASSIC, and the reason is not convenience. supply_pct drives the
+    # >=50% hard SKIP and the <20% bonus, and BOTH fire only for platform='pump.fun'
+    # -- Mayhem never reaches a recommendation. So classic must be exactly 0 (hard
+    # fail below) while Mayhem is a data-quality metric, not a deploy gate.
+    #
+    # Every Mayhem row here is diagnosed, 2026-08-24, not merely tolerated:
+    #   * 2 rows were holder amounts stored in RAW base units, inflated by 10^6
+    #     (27,285,307% and 92,398,934%). Repaired by scripts/repair_holder_units.py
+    #     and forward-fixed by the unit-mismatch guard in _parse_bc_holders.
+    #   * 2 rows were the 1e9 denominator assumption. Repaired by
+    #     repair_supply_denominator.py, whose SELECT was also narrowed from >100 to
+    #     >102 -- it had been pushing rows inside the skew tolerance INTO failure.
+    #   * 3 rows CANNOT be resolved from stored data and are left honest rather than
+    #     guessed at: FeKFqZzzGW stores zero holders, and E86nyRY3WC (111.8%) /
+    #     AZHN1xTPjA (107.7%) had supply burned between graduation and now, with no
+    #     supply-at-graduation recorded to divide by.
+    # supply_pct_at_graduation is NOT NULL DEFAULT 0.0, so "unknown" is not
+    # representable -- and writing 0.0 would be worse than wrong, it reads as
+    # "team holds nothing" and would flip the hard SKIP fail-OPEN.
+    over_classic = conn.execute(
+        """SELECT COUNT(*) FROM team_clusters tc JOIN tokens t ON t.mint = tc.token_mint
+           WHERE tc.supply_pct_at_graduation > ? AND t.platform = 'pump.fun'""",
+        (SUPPLY_READ_SKEW_MAX,)).fetchone()[0]
+    over_other = conn.execute(
+        """SELECT COUNT(*) FROM team_clusters tc LEFT JOIN tokens t ON t.mint = tc.token_mint
+           WHERE tc.supply_pct_at_graduation > ?
+             AND (t.platform IS NULL OR t.platform != 'pump.fun')""",
+        (SUPPLY_READ_SKEW_MAX,)).fetchone()[0]
+    out.append(Check("data", "no CLASSIC team supply_pct > 102% (pool as holder)",
+                     over_classic == 0,
+                     f"{over_classic} classic impossible rows "
+                     f"({over_other} non-classic, diagnosed, data-only)"))
 
     out.append(Check("data", "no team exceeds 40 members (bloat regression)",
                      mx <= 40, f"max team size {mx}"))

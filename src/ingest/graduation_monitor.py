@@ -1726,6 +1726,18 @@ def _parse_bc_holders(accounts: list[dict], total_supply: float | None = None) -
     total = total_supply or sum(float(a.get("uiAmount") or 0) for a in accounts)
     if total == 0:
         return []
+    # FAIL CLOSED on a unit mismatch. `total_supply` arrives in UI units; if the
+    # holder amounts arrive in RAW base units (a fallback source returning
+    # `amount` where `uiAmount` was expected) every pct is inflated by 10^decimals
+    # and the team read becomes nonsense — three Mayhem coins stored 27,285,307%,
+    # 89,418,205% and 92,398,934% this way before this guard existed. The top
+    # holders of a real coin cannot exceed its supply, so a sum well past it means
+    # the two inputs are in different units. Emit nothing rather than an
+    # impossible number: supply_pct drives the >=50% hard SKIP, and a wrong
+    # denominator there is a wrong verdict, not a noisy one.
+    holder_sum = sum(float(a.get("uiAmount") or 0) for a in accounts[:20])
+    if holder_sum > total * 1.5:
+        return []
     result = []
     for a in accounts[:20]:
         ui = float(a.get("uiAmount") or 0)
