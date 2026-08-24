@@ -48,6 +48,7 @@ class Trajectory:
     reached_10x: int = 0
     time_to_team_exit_s: float | None = None
     team_leads_collapse: int | None = None
+    revealed_target_multiple: float | None = None   # what the team ALLOWED before selling
     n_price_points: int = 0
     tape_span_s: float | None = None             # how far the tape actually observes
 
@@ -95,6 +96,27 @@ def compute_trajectory(
         t.time_to_team_exit_s = float(team_first_sell_ts - graduated_at)
         if t.time_to_collapse_s is not None:
             t.team_leads_collapse = int(t.time_to_team_exit_s < t.time_to_collapse_s)
+
+        # REVEALED TARGET — the team's strategy stated in behaviour rather than words:
+        # the highest SUSTAINED level they allowed the coin to reach before taking
+        # their first sell. Same sustain rule as the peak, and for the same reason:
+        # a single bad print would otherwise hand a 69%-instant-dump population a
+        # fictitious ambition. See docs/TEAM_INTENT.md for the distribution this
+        # reproduces (median 1.07x, 69% below 1.2x).
+        #
+        # Prints are taken STRICTLY BEFORE the sell — their own exit print is the
+        # boundary of the decision, not part of what they allowed. When that leaves
+        # nothing (they sold into the very first trade) the answer is 1.0, NOT None:
+        # those are the most decisive dumpers in the population, and dropping them
+        # would bias the distribution upward exactly where it matters most.
+        before = [p for ts, p in pts if ts < team_first_sell_ts]
+        if before:
+            desc = sorted(before, reverse=True)
+            j = min(MIN_TRADES_AT_PEAK, len(desc)) - 1
+            allowed = min(desc[j], t.first_price * MAX_PLAUSIBLE_MULTIPLE)
+            t.revealed_target_multiple = round(allowed / t.first_price, 4)
+        else:
+            t.revealed_target_multiple = 1.0
     return t
 
 
@@ -103,8 +125,9 @@ def upsert_trajectory(conn, t: Trajectory) -> None:
         """INSERT INTO coin_trajectory
                (token_mint, computed_at, first_price, peak_price, peak_multiple,
                 time_to_peak_s, time_to_collapse_s, collapsed, reached_10x,
-                time_to_team_exit_s, team_leads_collapse, n_price_points, tape_span_s)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+                time_to_team_exit_s, team_leads_collapse, n_price_points, tape_span_s,
+                revealed_target_multiple)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(token_mint) DO UPDATE SET
                computed_at=excluded.computed_at, first_price=excluded.first_price,
                peak_price=excluded.peak_price, peak_multiple=excluded.peak_multiple,
@@ -113,10 +136,12 @@ def upsert_trajectory(conn, t: Trajectory) -> None:
                collapsed=excluded.collapsed, reached_10x=excluded.reached_10x,
                time_to_team_exit_s=excluded.time_to_team_exit_s,
                team_leads_collapse=excluded.team_leads_collapse,
-               n_price_points=excluded.n_price_points, tape_span_s=excluded.tape_span_s""",
+               n_price_points=excluded.n_price_points, tape_span_s=excluded.tape_span_s,
+               revealed_target_multiple=excluded.revealed_target_multiple""",
         (t.token_mint, int(time.time()), t.first_price, t.peak_price, t.peak_multiple,
          t.time_to_peak_s, t.time_to_collapse_s, t.collapsed, t.reached_10x,
-         t.time_to_team_exit_s, t.team_leads_collapse, t.n_price_points, t.tape_span_s),
+         t.time_to_team_exit_s, t.team_leads_collapse, t.n_price_points, t.tape_span_s,
+         t.revealed_target_multiple),
     )
 
 

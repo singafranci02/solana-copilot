@@ -161,3 +161,38 @@ def test_model_verdict_is_failsafe(monkeypatch):
     assert model_verdict.predict({"team_supply_pct": 10.0}) is None
     # and it must not retry-thrash: the failure is cached
     assert model_verdict._load_failed is True
+
+
+# ── revealed target — the team's strategy, in behaviour ───────────────────────
+# (docs/research/H1..H4 all key off this; docs/TEAM_INTENT.md is the distribution
+#  it must reproduce)
+
+def _traj(pts, team_ts):
+    from src.analyzer.trajectory import compute_trajectory
+    return compute_trajectory("M", pts, graduated_at=0, team_first_sell_ts=team_ts)
+
+
+def test_revealed_target_uses_the_sustain_rule_not_the_raw_max():
+    """One spike before the sell is not a target the team 'allowed' — it is a bad
+    print. Three prints at 2.0 are; a lone 50.0 is not."""
+    pts = [(0, 1.0), (10, 2.0), (20, 2.0), (30, 2.0), (40, 50.0), (60, 0.5)]
+    assert _traj(pts, 50).revealed_target_multiple == 2.0
+
+
+def test_revealed_target_ignores_prints_after_the_team_sells():
+    """The crowd's move after the exit is not the team's revealed ambition — 80% of
+    2x moves happen through/after team selling (TEAM_INTENT.md)."""
+    pts = [(0, 1.0), (10, 1.1), (20, 1.1), (30, 1.1), (100, 9.0), (110, 9.0), (120, 9.0)]
+    assert _traj(pts, 50).revealed_target_multiple == 1.1
+
+
+def test_instant_dumper_reads_one_not_none():
+    """Sold into the very first trade: they allowed nothing. That is 1.0, and it must
+    not vanish from the distribution — it IS the modal behaviour."""
+    pts = [(10, 1.0), (20, 0.4)]
+    assert _traj(pts, 10).revealed_target_multiple == 1.0
+
+
+def test_revealed_target_is_none_without_an_observed_team_exit():
+    pts = [(0, 1.0), (10, 3.0), (20, 3.0), (30, 3.0)]
+    assert _traj(pts, None).revealed_target_multiple is None

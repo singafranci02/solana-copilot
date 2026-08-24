@@ -1,24 +1,43 @@
 # What teams actually plan — the revealed-target distribution
 
-*(n=1,801 graduated coins with an observed team exit; gated membership; sustained
-prices only — a level needs ≥3 prints to count. Point-in-time, leak-audited.)*
+*(classic pump.fun, observed team exit, gated membership; sustained prices only —
+a level needs ≥3 prints to count. Point-in-time, leak-audited. See the correction
+below for the two populations and why they differ.)*
 
 The team's **revealed target** = the highest sustained multiple they allow before
 their first sell. It answers "what did the team want to get it to?" with behavior,
 not guesses:
 
-| revealed target | share of teams |
-|---|---|
-| < 1.2× (instant dump) | **69%** |
-| 1.2× – 2× (scalp the graduation pop) | 23% |
-| ≥ 2× (actually run it) | **8.6%** |
+> **CORRECTED 2026-08-24.** The figures below were measured on a population that
+> INCLUDED manufactured graduations, which project policy excludes from every
+> model/label population ("one entity's puppet show, not price discovery"). Measured
+> separately, manufactured coins are near-total instant dumpers — n=514, median
+> **exactly 1.00×**, 82.5% below 1.2× — because no market ever existed to have a target
+> in. They were dragging the whole distribution down. The original population is also
+> not reconstructible (n=1,801 matches no current filter combination; it predates the
+> Mayhem purge, and CLAUDE.md requires pre-purge metrics be re-measured before quoting).
+>
+> `revealed_target_multiple` is now a stored, reproducible column on `coin_trajectory`
+> rather than an ad-hoc computation. Both populations are shown so the correction is
+> visible rather than silent.
 
-Median: **1.07×**. p90: 1.87×. p95: 2.80×.
+| revealed target | ORIGINAL (incl. manufactured) | CORRECTED (organic classic only) |
+|---|---|---|
+| < 1.2× (instant dump) | 69% | **59.8%** |
+| 1.2× – 2× (scalp the graduation pop) | 23% | 26.2% |
+| ≥ 2× (actually run it) | 8.6% | **14.0%** |
+| median | 1.07× | **1.11×** |
+| n | 1,801 (not reconstructible) | 830 |
+
+**What the correction changes:** "actually running it" is roughly **1-in-7, not
+1-in-12** — the original understated it by about 40%. The qualitative read below still
+holds (the modal team's plan is still the graduation moment itself), but the tail of
+teams that genuinely run a coin is materially larger than recorded.
 
 Read plainly: **the modal Pump.fun team's entire plan is the graduation moment
 itself.** They accumulate on the curve, graduation provides the liquidity event, they
 exit at par-and-change within minutes (median first sell 2.4 min, leading the collapse
-80% of the time). "Running it up first" is a 1-in-12 behavior, faintly predictable at
+80% of the time). "Running it up first" is a ~1-in-7 behavior (1-in-12 as originally measured), faintly predictable at
 T+0 (ROC 0.668) but not tradeably so (NEGATIVE_RESULTS #9).
 
 Implications:
