@@ -125,15 +125,24 @@ open and more valuable question is what they do AFTER the first dump:
 
 First measurement (2026-08-13, 391 anchor-gated coins): **38.9% of coins show the
 team selling then re-buying >=10% lower**, 2,795 round-trips, median discount
-captured **32.4%**. Price after the rebuy reached a median 1.56x within 10 min
-(51.7% >=1.5x, 33.8% >=2x). CAVEAT: those lift figures used raw MAX price and are
-UPPER BOUNDS — they must be re-run under MIN_TRADES_AT_PEAK before being quoted,
-because 78% of raw extremes in this tape are single bad prints.
+captured **32.4%**. The DESCRIPTIVE half stands: the cycle is real and recurs.
 
-Two things this does NOT yet establish, and both gate any trading use:
-- the rebuy is chosen by the team, so the forward move is conditional on their
-  intent — it is not yet shown to be a signal an outsider can act on
-- it has not been tested whether a rebuy is detectable in time to follow
+**The trading half is CLOSED — do not reopen it without a new mechanism.** The
+1.56x "lift after a rebuy" used raw MAX price over the next 10 min, i.e. the best
+possible exit. NEGATIVE_RESULTS #19 re-ran it at an executable fill: **0.948x**.
+The caveat that once stood here ("must be re-run under MIN_TRADES_AT_PEAK") is
+DISCHARGED — that re-run happened and the number went below breakeven. #19 also
+settles both gating questions that used to sit here:
+
+- *is it actionable by an outsider?* No. Latency was swept 0s->30s and even
+  physically-impossible zero-latency execution loses (0.956x at 0s).
+- *is the targeted version better?* No, it is the worst: "rebuy >=20% below their
+  own sell" returns **0.944x** (n=148) against 0.961x for rebuys generally.
+
+And every one of those figures is a NO-IMPACT number — they fill at the median of
+a print window, which is a mid. `src/analyzer/impact.py` now carries the measured
+impact curve and `eval/impact_cost.py` sweeps it; adding your own order's cost
+moves all of them further down, never up.
 
 What is legitimate to build from this: detection of the cycle (product value —
 recognising a managed distribution is worth as much as recognising a rug), and

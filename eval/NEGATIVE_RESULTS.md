@@ -806,3 +806,67 @@ snapshots) inherits the selection of that enrichment.
 CONCLUSION: the graph is worth keeping as DESCRIPTION — it answers "who moves with
 whom" and the pairs recur — and it is not an entry signal. Consistent with #19 and
 #22: structure in this market is measurable, persistent, and does not convert.
+
+---
+
+## #25 — own-order impact was never modelled; it kills the LEVEL and leaves the GAP (2026-08-24)
+
+Every follow-return number in this project filled at the MEDIAN of a print window.
+A median print is a MID: it pays no spread and no impact. Since those numbers all sit
+within a few points of 1.000 (0.948x in #19, +0.0454 recurring gap, 1.0032 top
+quartile), an unmodelled cost of a few points was potentially the whole result.
+
+MEASURED, not assumed (545 coins, ~300k trades, first 30 min). Comparing the median of
+the 5 prints BEFORE a trade to the 5 AFTER:
+
+    size       buy impact    sell impact
+    0.04 SOL      +0.14%        -0.40%
+    0.35 SOL      +0.72%        -1.06%
+    0.69 SOL      +1.15%        -1.50%
+    1.31 SOL      +2.03%        -2.27%
+    2.66 SOL      +2.80%        -3.30%
+
+Power-law fits R^2 = 0.979 / 0.986; impact is SUB-linear and sells cost more than buys
+at every size (a one-sided tape). Now in src/analyzer/impact.py, swept by
+eval/impact_cost.py. Two measurement traps found on the way, both worth remembering:
+
+  * a mid that STRADDLES the trade cancels own-impact and recovers only the ~1.3%
+    spread — the first pass looked flat in size and was measuring the wrong thing.
+  * the >=10 SOL bucket reads ~0.00% impact. 70% of it is five coins doing balanced
+    high-frequency round-trips. It is not a market fact; the fit is capped at 5 SOL.
+
+THE LEVEL DIES WITH SIZE (653 anchor-gated coins, 5,602 trades, bootstrapped by wallet):
+
+    size    mean      95% CI              P(<=1)
+    0.00    0.9973    [0.9814, 1.0125]     64.2%
+    0.25    0.9912    [0.9748, 1.0067]     87.0%
+    1.00    0.9834    [0.9669, 0.9997]     97.7%
+    2.00    0.9756    [0.9590, 0.9920]     99.9%
+    5.00    0.9629    [0.9464, 0.9799]    100.0%
+
+At zero size it is already indistinguishable from breakeven; every tradeable size is
+losing. There is no position size at which following team buys makes money.
+
+THE GAP DOES NOT MOVE — and this is the part worth keeping:
+
+    size    recurring   one-off      gap                  P(gap<=0)
+    0.00      1.0239     0.9846    +0.0394 [+.0104,+.0695]   0.3%
+    1.00      1.0099     0.9707    +0.0392 [+.0084,+.0723]   0.8%
+    5.00      0.9891     0.9503    +0.0388 [+.0065,+.0733]   1.0%
+
+A cost applied to both arms cancels in the difference, and even the take-profit
+non-linearity (a sized order must clear TP *plus its own exit impact* to fill) did not
+break it. So the recurring-wallet trait is NOT an artifact of ignoring execution cost —
+that question is now closed. It replicates the published +0.0454 at +0.0394 on a 3.3x
+larger sample.
+
+CONCLUSION, and it is the same shape as #19/#22/#24: the signal is a real RANKING and
+not a trade. Impact is what separates the two — it destroys the level while leaving the
+ordering intact, which is precisely why an avoidance score survives and an entry does
+not. Use the recurring-wallet trait to decide what NOT to follow. Never size into it.
+
+OPEN, NOT RESOLVED: the size-0 mean here is 0.9973 [0.9814, 1.0125] against #19's 0.963
+for the comparable +20%/600s rule, and 0.963 falls below this CI. The anchor gate
+accounts for part of it (ungated the figure was 1.0058), and the sample is 653 coins
+against #19's 195, but the two have NOT been reconciled. Do not quote either as the
+settled figure until they are.
