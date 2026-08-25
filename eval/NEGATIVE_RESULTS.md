@@ -993,3 +993,61 @@ TWO METHOD LESSONS, both cheap next time:
     was also infeasible (bc_accumulation coverage is concentrated in a few recent weeks,
     leaving a ~5-day test window). The simple recurrence split is leak-free BY
     CONSTRUCTION and did the job the clustering could not.
+
+---
+
+## #28 — (POSITIVE) the payoff gradient: profit rises with how many coins you trade (2026-08-26)
+
+The first question about this tape that requires predicting NOTHING. Every trade records
+the SOL that moved, so a participant's profit is arithmetic on observed flows.
+eval/payoff_matrix.py, 637 classic organic coins, realised SOL, wallets whose ENTIRE
+cost basis is in the post-graduation tape, bootstrapped by coin.
+
+CONSERVATION GATE PASSES EXACTLY (worst per-coin imbalance 0.000000 SOL): summed across
+classes, PnL equals the pool's net flow. Without that the table is arithmetic fiction —
+the first version of it failed this gate by 1,645 SOL and had a very persuasive story
+attached (see the METHOD FAILURES below).
+
+    class            mean SOL   median  %profit   95% CI of mean      total SOL
+    infrastructure    +19.795  +12.284    69.1%   [+13.66, +27.00]      +12,610
+    frequent           +4.078   +1.561    56.4%   [ +0.94,  +7.40]       +2,597
+    occasional         -1.063   +0.168    53.2%   [ -3.50,  +1.06]         -677
+    transient         -11.458   -0.037    47.7%   [-32.99,  +3.18]       -7,299
+
+MONOTONE IN RECURRENCE, and the two top classes have CIs excluding zero. The more coins
+a wallet trades, the more it makes.
+
+THIS LOCKS TOGETHER WITH #27. There, infrastructure FADES the team's exit (-0.029) while
+retail FOLLOWS it (+0.076). Here, the faders are the ones who profit. Two independent
+measurements, same ordering, consistent mechanism: the recurring end of the market is
+positioned correctly around the team's exit and the casual end is not.
+
+WHAT IS **NOT** ESTABLISHED: that retail loses. transient's CI includes zero and its
+median is -0.037 SOL. The established claim is that the RECURRING END WINS, which is a
+weaker and different statement. Quoting "retail loses 11 SOL a coin" would be quoting a
+mean whose interval contains zero — the #19 error in a new costume.
+
+THE TEAM'S PAYOFF IS **NOT COMPUTABLE** WITH CURRENT DATA, and this is a collection
+finding worth more than the table:
+  * only 39.1% of sampled coins have ANY bc_accumulation rows, so on the other 61% a
+    curve buyer's cost basis reads ZERO BY ABSENCE. This hits the team hardest — they
+    are the group that accumulates on the curve.
+  * 71.7% of curve buyers SOLD during the curve, and bc_accumulation records
+    bc_sell_count but NOT sell proceeds, so their recovered SOL is unobservable.
+  * absence of a bc row is AMBIGUOUS (no curve activity, or no data), so even the
+    post-grad-only filter admits team wallets for the wrong reason.
+  FIX: record SOL OUT during the bonding curve, not just a sell count. One column
+  unlocks the actor the whole project is about.
+
+TWO METHOD FAILURES, both caught by the gate rather than by review, both worth keeping:
+  * ERA CONFLATION. Curve spend happened BEFORE migration and never touched the
+    post-graduation pool; folding it into that pool's conservation identity made the
+    check unsatisfiable by construction (1,645 SOL). Conservation is now tested on
+    post-grad flows ALONE and the curve leg applied afterwards.
+  * INVISIBLE LOSERS. Wallets that bought the curve and never traded again have no
+    post-grad class, so their cost was silently dropped from the table while still
+    counted in the check. They now get their own class rather than vanishing — deleting
+    a population of losers flatters every remaining class.
+  The discarded first table read "team +5.81 mean, everyone else deeply negative": clean,
+  quotable, matching every prior about this market. That is exactly why it needed the
+  gate rather than a nod.

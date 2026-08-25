@@ -17,6 +17,18 @@ uv run python scripts/weekly_retrain.py   # retrain all 3 artifacts, auto-rollba
 uv run python -m eval.preregistration  # the frozen classic-vs-Mayhem pooling rule
 ```
 
+## Keep docs/DISCOVERIES.md current
+
+`docs/DISCOVERIES.md` is the human-readable record of what this project has actually
+learned — plain English, five-minute read, plus the table of what the system collects
+and which of it is NON-RECOVERABLE if the collectors are off.
+
+**Update it when a finding changes what someone would DO.** Not for routine measurements
+— those go in `eval/NEGATIVE_RESULTS.md`. When something on that page turns out to be
+wrong, strike it through and name its replacement; never delete it (#26 -> #27 is the
+precedent). If you add a data source, add its row to the collection table, and be honest
+in the "recoverable if missed" column — that column is the reason the pause has a cost.
+
 ## Standing rules — never violate, never soften
 
 - **Fail closed.** "Can't verify" is never "safe". Unverified platform = excluded
