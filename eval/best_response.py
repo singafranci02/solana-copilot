@@ -27,7 +27,11 @@ and would correlate for that reason alone.
 Bootstrapped BY COIN. Intervals within a coin are correlated; resampling intervals
 would shrink the CI and manufacture significance (the #19 discipline).
 
-    uv run python -m eval.best_response [--limit N]
+    uv run python -m eval.best_response [--limit N] [--by-class]
+
+--by-class runs the RECURRENCE partition (see src/analyzer/player_class.py) instead of
+the single pooled "crowd". That partition overturned this module's own first result —
+see NEGATIVE_RESULTS #27. Do not quote a pooled non-team number again.
 """
 
 from __future__ import annotations
@@ -110,6 +114,44 @@ def _boot_median(vals, seed=0):
             "p_null": float(min((m <= 0).mean(), (m >= 0).mean()) * 2)}
 
 
+def by_class(conn, coins, counts):
+    """B1/B2 per recurrence class. Leave-one-out: the count for coin X excludes X."""
+    from src.analyzer.player_class import recurrence_class
+    classes = ("transient", "occasional", "frequent", "infrastructure")
+    n_int = len(GRID_EDGES) - 1
+    b1 = {c: [] for c in classes}; b2 = {c: [] for c in classes}
+    used = 0
+    for r in coins:
+        tape = conn.execute("""
+            SELECT (ts-?) AS off, side, wallet_address w, sol_amount sol, is_team
+            FROM post_grad_swaps WHERE token_mint=? AND ts>=? AND ts<? ORDER BY ts, slot""",
+            (r["g"], r["m"], r["g"], r["g"] + HORIZON_S)).fetchall()
+        if len(tape) < 50:
+            continue
+        team = np.zeros(n_int); flows = {c: np.zeros(n_int) for c in classes}
+        act = np.zeros(n_int)
+        for x in tape:
+            off = x["off"]
+            i = next((k for k in range(n_int) if GRID_EDGES[k] <= off < GRID_EDGES[k + 1]), None)
+            if i is None:
+                continue
+            act[i] += 1
+            sol = float(x["sol"] or 0.0)
+            if x["is_team"]:
+                if x["side"] == "sell":
+                    team[i] += sol
+            else:
+                c = recurrence_class(counts.get(x["w"], 1) - 1)
+                flows[c][i] += sol if x["side"] == "buy" else -sol
+        if int((act > 0).sum()) < MIN_ACTIVE_INTERVALS:
+            continue
+        used += 1
+        for c in classes:
+            b1[c].append(_spearman(team[1:], flows[c][:-1]))
+            b2[c].append(_spearman(flows[c][1:], team[:-1]))
+    return used, classes, b1, b2
+
+
 def main() -> int:
     import sqlite3
     from src.common.db import get_connection
@@ -124,6 +166,25 @@ def main() -> int:
         WHERE t.platform='pump.fun' AND COALESCE(ge.is_manufactured,0)=0
           AND ge.pipeline_version >= 2
         ORDER BY ge.graduated_at DESC LIMIT ?""", (limit,)).fetchall()
+
+    if "--by-class" in args:
+        from src.analyzer.player_class import coin_counts
+        counts = coin_counts(conn)
+        used, classes, b1, b2 = by_class(conn, coins, counts)
+        conn.close()
+        print(f"BEST-RESPONSE BY RECURRENCE CLASS — {used} coins, {len(counts):,} wallets")
+        print("leave-one-out: a wallet's coin count excludes the coin it is measured on\n")
+        print(f"{'class':<18}{'B1 team<-flow':>30}{'B2 flow<-team':>30}")
+        print("-" * 78)
+        for c in classes:
+            out = []
+            for arm, seed in ((b1[c], 1), (b2[c], 2)):
+                b = _boot_median(arm, seed)
+                out.append(f"{b['median']:+.3f} [{b['lo']:+.3f},{b['hi']:+.3f}] n={b['n']}"
+                           if b else "suspended")
+            print(f"{c:<18}{out[0]:>30}{out[1]:>30}")
+        print("\nNUMBERS ONLY — interpret separately (standing rule).")
+        return 0
 
     stats, pairs = [], 0
     for r in coins:

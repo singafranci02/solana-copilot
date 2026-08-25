@@ -874,6 +874,9 @@ settled figure until they are.
 ---
 
 ## #26 — it is not a game: players do not condition on each other (2026-08-25)
+## >>> SUPERSEDED BY #27 (2026-08-25). The nulls below were an artifact of how players
+## >>> were classified. Kept in full, unedited, because the error is the lesson.
+
 
 The research track was resting on one scalar (revealed_target). Fair challenge: one
 variable is a statistic, not a game. So the game representation was actually built —
@@ -927,3 +930,66 @@ rather than assumed, which is the difference between a limitation and an excuse.
 
 Do not build a multi-agent interaction model on this tape without first showing the
 median team exit has moved materially later than 48s.
+
+---
+
+## #27 — #26 was wrong: a bad player partition manufactured the null (2026-08-25)
+
+#26 concluded "this tape is not a game" from B1 null / B2 negligible. **That conclusion
+was an artifact of the classification, and the owner called it before the measurement
+did:** good data can be biased toward null by a bad partition.
+
+#26 used three booleans and swept everything else into a residual "crowd" that was
+96.87% of trades. That residual was not the crowd:
+
+    wallets appearing on 5+ coins   6.5% of the bucket ... but 42.8% of ALL TRADES
+    max coins for one such wallet   276          (infrastructure, not retail)
+
+Re-partitioned by RECURRENCE — how many OTHER coins a wallet has traded, computed
+LEAVE-ONE-OUT so a wallet is never classified using the coin it is measured on (no
+cutoff date, no current-state table, nothing that can leak). 560 coins, same panel, same
+estimator, only the partition changed:
+
+    class            B1 team<-flow                B2 flow<-team
+    transient        +0.092 [+0.046,+0.117]       +0.076 [+0.040,+0.107]
+    occasional       +0.067 [+0.044,+0.092]       +0.065 [+0.036,+0.100]
+    frequent         +0.044 [+0.012,+0.079]       +0.037 [+0.013,+0.071]
+    infrastructure   -0.007 [-0.038,+0.025]       -0.029 [-0.059,-0.001]
+    -- #26 pooled     +0.021                       -0.035
+
+RETAIL AND INFRASTRUCTURE RESPOND WITH OPPOSITE SIGNS, both CIs excluding zero, along a
+clean monotone gradient. Pooled, they cancel. #26's -0.035 was the average of two real
+and opposing effects — textbook attenuation from misclassification, and the reason a
+four-class gradient is far stronger evidence than a two-way split (a gradient is hard to
+produce by chance).
+
+Under the rule pre-registered BEFORE looking: the magnitude clause (|B2| > 0.08) is NOT
+met (transient is +0.076, just under), but the sign-flip clause IS (-0.035 -> +0.076,
+CI excluding zero). Recorded precisely rather than reported as whichever clause flatters
+the result.
+
+WHAT IS **NOT** ESTABLISHED, and the temptation here is real. B1 ~= B2 within every class
+(+0.092 vs +0.076 for transient, heavily overlapping). Directional best-response should
+be ASYMMETRIC; near-symmetry is the signature of a COMMON TIME-VARYING DRIVER — a price
+move that both attracts retail and triggers team selling — not of players reading each
+other. So:
+
+  ESTABLISHED    the partition determines the answer; retail and bots behave oppositely
+  NOT ESTABLISHED  that anyone is best-responding to anyone
+
+#26's headline ("not a game") is withdrawn as unsupported. It is NOT replaced with "it
+is a game" — that would repeat the same error in the opposite direction. The honest
+state is that the interaction question is REOPENED and undecided, and deciding it needs
+a design that can separate a common driver from a response (instrumenting on something
+that moves one player and not the other).
+
+TWO METHOD LESSONS, both cheap next time:
+  * A RESIDUAL CLASS IS NOT A CLASS. "everything else" at 96.87% of trades guaranteed a
+    mixture. Any class-conditioned claim must first show the class is homogeneous on the
+    dimension that matters.
+  * The behavioural CLUSTERING attempted first FAILED its own checks and was discarded
+    rather than shipped: silhouette 0.274, and held-out avg_exit_order flat at 7.27-8.09
+    across all 8 clusters, i.e. no cluster was insider-like. A strict temporal holdout
+    was also infeasible (bc_accumulation coverage is concentrated in a few recent weeks,
+    leaving a ~5-day test window). The simple recurrence split is leak-free BY
+    CONSTRUCTION and did the job the clustering could not.

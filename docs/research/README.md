@@ -97,11 +97,19 @@ the median post-graduation drift has changed sign.**
 | `H2_COALITION_ROLES.md` | is the first defector a stable role? | open, testable today |
 | `H3_EXTRACTABLE_VALUE.md` | the payoff function, and what to collect next | design |
 | `H4_COSTLY_SIGNALS.md` | do costly signals predict strategy where cheap talk failed? | open, overlaps V5_DESIGN |
-| `H5_BEST_RESPONSE.md` | do players condition on each other? | **CLOSED — no** (#26) |
+| `H5_BEST_RESPONSE.md` | do players condition on each other? | **REOPENED — undecided** (#27) |
 
-**Read H5 first.** It tested the defining property of a game and the answer was no: the
-median team exit is 48s and 42.7% land in the first 30s interval, so interaction is
-undefined by construction for half the population. This is a race with a pre-committed
-strategy, not an interactive game. Game theory earns its place here as a **commitment**
-frame — the estimable object is the parameters of an ex-ante choice. H1/H2/H4 survive
-because they ask about the commitment; anything asking about interaction does not.
+**Read #27 before anything else.** The first pass at H5 concluded "not a game" and was
+WRONG — the nulls came from pooling 96.87% of trades into one residual class that mixed
+retail with infrastructure carrying 42.8% of the flow. They respond to the team with
+OPPOSITE signs and were cancelling.
+
+**Standing rule that follows: a residual class is not a class.** No player-conditioned
+claim may use the raw `is_team`/`is_sniper`/`is_smart_money` booleans with an
+"everything else" bucket again. Use `src/analyzer/player_class.recurrence_class`, which
+is leak-free by construction (leave-one-out), and show the class is homogeneous on the
+dimension being claimed.
+
+Still standing from that work, because it does not depend on the partition: median team
+exit is 48s and 42.7% land inside the first 30s interval, so for a large share of coins
+the team's decision precedes anything it could have responded to.

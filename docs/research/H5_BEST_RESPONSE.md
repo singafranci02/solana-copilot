@@ -1,7 +1,14 @@
-# H5 — Do players best-respond to each other? **CLOSED, 2026-08-25**
+# H5 — Do players best-respond to each other? **REOPENED, 2026-08-25**
 
-**Result: NO, to a degree that closes the interactive framing.** Full numbers in
-`eval/NEGATIVE_RESULTS.md` #26.
+> **This doc's original conclusion was withdrawn the same day.** It read "CLOSED — no"
+> on the strength of #26, whose nulls turned out to be an artifact of pooling 96.87% of
+> trades into one residual "crowd". Re-partitioned by recurrence, retail responds
+> POSITIVELY (+0.076) and infrastructure NEGATIVELY (-0.029), both CIs excluding zero —
+> they had been cancelling. See #27.
+>
+> The question is **undecided**, not answered either way. B1 ~= B2 within every class,
+> which is the signature of a common time-varying driver rather than players reading
+> each other. Deciding it needs a design that can separate the two.
 
 ## What was asked
 
