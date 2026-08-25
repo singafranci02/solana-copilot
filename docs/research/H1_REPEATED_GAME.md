@@ -2,6 +2,11 @@
 
 **Status:** OPEN. **Depends on:** `coin_trajectory.revealed_target_multiple` (stored).
 
+**Overlap to respect:** `launches_24h` is ALREADY a Model A static in `eval/hazard.py`.
+This hypothesis is only non-duplicative because it asks about the team's revealed target
+(their chosen strategy), not the exit hazard. If it turns into "add launch count to the
+model", it has collapsed into something already done.
+
 ## Hypothesis
 
 The team plays a repeated game; each buyer plays once. If reputation has any value, it

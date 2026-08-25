@@ -32,6 +32,27 @@ Deliberately excluded, because the data cannot observe them:
 In scope, because it is measurable: **repeated play, coalition defection ordering,
 costly signalling, and the payoff function.**
 
+## Division of labour — READ THIS BEFORE PROPOSING A FEATURE
+
+**`docs/V5_DESIGN.md` is the authority on the model side, and it already contains the
+game theory.** Its behavioural grounding cites Diamond-Dybvig (run logic), Morris-Shin
+global games, Abreu-Brunnermeier (preemption/timing), Crawford-Sobel (why uncostly
+holding is uninformative) and Kyle 1985 (informed sellers camouflaging in retail inflow
+— that *is* `tv_net_flow_recent`). The v5 hazard model is already two-player: Model A is
+the team's decision function, Model B is the coin's death hazard conditioned on the
+team's action.
+
+**This track is the DESCRIPTIVE complement, and it does not touch Model A.**
+
+The reason is arithmetic, not taste. Model A trains fold-1 on ~92 coins / **~67 events**
+against a hard budget of **≤16 estimated columns, currently 14** — two open slots,
+admitted only through pre-registered walk-forward increment tests, under a **max-3-looks
+counter**. A wide "game panel" bolted onto that model would destroy it. EPV binds the
+*model*; it does not bind *description*, and best-response tests are pairwise.
+
+So: if a hypothesis here produces something worth modelling, it goes into V5_DESIGN's
+increment queue as a slot candidate — it does not get added to the model from here.
+
 ## Rules every hypothesis doc obeys
 
 Modelled on `eval/preregistration.py`, which exists because "no significant difference"
@@ -75,4 +96,12 @@ the median post-graduation drift has changed sign.**
 | `H1_REPEATED_GAME.md` | does pipeline size discipline defection? | open |
 | `H2_COALITION_ROLES.md` | is the first defector a stable role? | open, testable today |
 | `H3_EXTRACTABLE_VALUE.md` | the payoff function, and what to collect next | design |
-| `H4_COSTLY_SIGNALS.md` | do costly signals predict strategy where cheap talk failed? | open |
+| `H4_COSTLY_SIGNALS.md` | do costly signals predict strategy where cheap talk failed? | open, overlaps V5_DESIGN |
+| `H5_BEST_RESPONSE.md` | do players condition on each other? | **CLOSED — no** (#26) |
+
+**Read H5 first.** It tested the defining property of a game and the answer was no: the
+median team exit is 48s and 42.7% land in the first 30s interval, so interaction is
+undefined by construction for half the population. This is a race with a pre-committed
+strategy, not an interactive game. Game theory earns its place here as a **commitment**
+frame — the estimable object is the parameters of an ex-ante choice. H1/H2/H4 survive
+because they ask about the commitment; anything asking about interaction does not.

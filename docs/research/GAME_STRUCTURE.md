@@ -68,3 +68,44 @@ with a free, unfakeable measure of attention.
 
 Predicting the **strategy** is a different and much less explored question, and it is
 the only one this track pursues.
+
+## Pool depth: the state variable that makes overhang meaningful
+
+Measured 2026-08-25 by reconstructing depth from the tape (`GRADUATION_SOL` + cumulative
+net SOL — leak-safe, since it reads only trades strictly before `t`, unlike an API
+backfill which V5_DESIGN forbids because post-exit depth encodes the label):
+
+| t | median SOL | p90/p10 | CV |
+|---|---|---|---|
+| 60s | 80.4 | 2.0× | 0.29 |
+| 120s | 75.5 | 2.8× | 0.43 |
+| 300s | 58.0 | **45.8×** | 1.30 |
+| 600s | 44.5 | 46.4× | 2.10 |
+| 1800s | 28.6 | 44.2× | 3.53 |
+
+**At migration, depth is near-constant** — every coin arrives with ~85 SOL, p25–p75 of
+67.6–85.2. Cross-checked against `graduation_market.liquidity_usd` on 327 coins carrying
+both: the levels agree almost exactly (implied **171.8 USD per tape-SOL**, i.e. the SOL
+price) while the correlation is nil (Spearman +0.109, Pearson-on-logs negative) —
+precisely what two near-constant series do.
+
+**Consequence for V5_DESIGN's top slot candidate.** EXIT OVERHANG = team tokens ÷ pool
+depth was specified as a *static* at migration. With a denominator that varies only 2×,
+it is close to a rescaling of `team_supply_pct` — which is what the design doc itself
+suspected ("likely collinear... must displace it or die"). This is now measured rather
+than feared.
+
+**But depth disperses to 46× by T+300s.** Time-varying overhang is therefore a genuinely
+different quantity, and it is exactly the Diamond-Dybvig mechanic the design already
+invokes: as the pool drains, the same position becomes harder to exit, so the incentive
+to run rises. CV and p90/p10 are scale-invariant, so this conclusion survives the fact
+that the two depth estimators disagree on absolute level (flow reconstruction 82→34 SOL
+across the window, per-trade price inversion 41–51 SOL) — a level bias cancels, a
+dispersion ratio does not.
+
+## The gap this track exists to close
+
+`tv_trades` and `tv_wallets` *describe* the crowd. Nothing models the crowd's
+**decision**. The team→coin direction is in Model B; the crowd→team direction has never
+been measured. Without it there is no feedback loop, and a one-sided decision problem is
+not a game however it is described. `H5_BEST_RESPONSE.md` is the test.

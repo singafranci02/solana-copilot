@@ -870,3 +870,60 @@ for the comparable +20%/600s rule, and 0.963 falls below this CI. The anchor gat
 accounts for part of it (ungated the figure was 1.0058), and the sample is 653 coins
 against #19's 195, but the two have NOT been reconciled. Do not quote either as the
 settled figure until they are.
+
+---
+
+## #26 — it is not a game: players do not condition on each other (2026-08-25)
+
+The research track was resting on one scalar (revealed_target). Fair challenge: one
+variable is a statistic, not a game. So the game representation was actually built —
+src/analyzer/strategy_panel.py, a per-coin/per-interval/per-player-class action+state
+panel on the pre-registered GRID_EDGES, reconciling exactly to the raw tape (0 mismatches
+over 287 coins / 474,173 trades) — and the defining property of a game was tested:
+do players best-respond to each other?
+
+560 coins, 10,080 coin-intervals, within-coin Spearman aggregated across coins,
+bootstrapped BY COIN (cross-coin activity differences cannot enter):
+
+    B1  team sell  <- crowd inflow (prev)    +0.021  [-0.005, +0.043]   P(null) 13.5%
+    B2  crowd flow <- team sell   (prev)     -0.035  [-0.069, -0.004]   P(null)  2.5%
+    B3  team sell  <- pool depth, time out   +0.211  [+0.187, +0.239]   P(null)  0.0%
+    B4  |B1|-|B2| paired by coin             -0.017  [-0.037, -0.002]
+
+B1 IS NULL. The team does not preferentially sell into retail inflow. Worth recording
+because Kyle (1985) camouflage is the stated grounding for tv_net_flow_recent in Model A
+— the feature may still earn its slot on prediction, but not on this mechanism.
+
+B2 is non-null, NEGATIVE, and negligible. The crowd does respond to team selling — by
+withdrawing — at rho = -0.035. A feedback loop exists and is practically nothing.
+
+B3 LOOKED STRONG AND DISSOLVED UNDER A PLACEBO, the #24 lesson landing again:
+
+    team sell            vs depth   +0.211
+    team sell / depth    vs depth   +0.197   (capacity-scaled — not a ceiling artifact)
+    CROWD sell / depth   vs depth   +0.171   <- PLACEBO, overlapping CIs
+
+An unorganised crowd with no strategy shows nearly the same effect as the team, so this
+is a generic property of trading against depth, not a run dynamic. Its sign is backwards
+for Diamond-Dybvig regardless: selling is HIGHER when the pool is deeper, which is
+liquidity-seeking, not a run.
+
+THE MECHANISM, and it explains all four at once: THERE IS NO TIME FOR INTERACTION.
+Median team exit is 48s, and **42.7% of exits land inside the first 30s grid interval** —
+before any prior interval exists to have conditioned on. Best-response is undefined by
+construction for nearly half the population.
+
+CONCLUSION: this tape is not an interactive game. It is a RACE WITH A PRE-COMMITTED
+STRATEGY — the team decided before the coin graduated, which is why nothing conditions
+on anything, and which is exactly what TEAM_INTENT.md already said in different words
+("the modal team's entire plan is the graduation moment itself").
+
+WHAT THIS MEANS FOR THE TRACK. Game theory's value here is NOT interaction modelling —
+there is no measurable interaction to model. It is the COMMITMENT framing: the strategy
+is chosen ex ante, so the only estimable object is the parameters of that commitment,
+which revealed_target and the v5 hazard model already measure. The one-variable framing
+that prompted this work turns out to have been adequate — but now that is measured
+rather than assumed, which is the difference between a limitation and an excuse.
+
+Do not build a multi-agent interaction model on this tape without first showing the
+median team exit has moved materially later than 48s.

@@ -1,6 +1,12 @@
 # H3 — The payoff function, and what to collect next
 
-**Status:** DESIGN. The measurement does not exist yet; this specifies it.
+**Status:** DESIGN, **partly superseded 2026-08-25.** Pool depth is now MEASURED, not
+hypothetical — `strategy_panel.py` reconstructs it from the tape. Two consequences:
+static exit overhang is likely dead (the denominator varies only 2x at migration, making
+it ~a rescaling of team_supply_pct), while time-varying overhang is a real quantity
+(46x dispersion by T+300s). See GAME_STRUCTURE.md for the table. Note also #26: team
+selling vs depth dissolved under a crowd placebo, so a depth-based STRATEGY claim needs
+more than a correlation.
 
 ## The gap
 

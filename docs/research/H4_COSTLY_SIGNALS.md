@@ -1,6 +1,12 @@
 # H4 — Do costly signals predict strategy where cheap talk failed?
 
-**Status:** OPEN. **Depends on:** `revealed_target_multiple` (stored).
+**Status:** OPEN, but **substantially overlaps `docs/V5_DESIGN.md`** — its queued
+"forgone-exit-value-to-date" is the same Crawford-Sobel idea, already grounded and
+already in the increment queue. What is NOT duplicated: V5_DESIGN aims it at the exit
+HAZARD, this doc aims it at the team's own revealed target (a strategy outcome). Keep
+only that difference; do not re-propose the feature itself.
+
+**Depends on:** `revealed_target_multiple` (stored).
 
 ## Hypothesis
 
