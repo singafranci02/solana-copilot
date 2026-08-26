@@ -93,6 +93,8 @@ def migrate() -> None:
         _add_column_if_missing(conn, "model_predictions", "p_team_exit10", "REAL")
         _add_column_if_missing(conn, "model_predictions", "p_moon10x", "REAL")
         _add_column_if_missing(conn, "model_predictions", "p_fastrug", "REAL")
+        # evidence tier — additive; is_member is NOT derived from it
+        _add_column_if_missing(conn, "team_members", "evidence_tier", "TEXT")
         _add_column_if_missing(conn, "graduation_social", "website_self_hosted",
                                "INTEGER NOT NULL DEFAULT 0")
         # BC sell proceeds — the leg that made the team's payoff uncomputable (#28).

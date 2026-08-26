@@ -1125,3 +1125,60 @@ Do not quote the raw concentration numbers.
 
 THE LESSON, third time this session after the #26 partition and the #28 conservation gate:
 an absolute-SOL difference between strata is a scale statement until it is normalised.
+
+---
+
+## #31 — (POSITIVE for the status quo) the team label's weak evidence is NOT diluting the exit signal (2026-08-26)
+
+78.7% of team members are admitted on `overlap >= 1.0` — "bought during the curve and
+still holds" — which every patient early buyer satisfies, and 32.6% carry no coordination
+evidence at all. Worse, CLAUDE.md's "26.7% insider precision" was ground-truthed against
+FAST SELLING, the exact quantity time_to_team_exit_s measures, so it cannot detect its own
+contamination. This looked like the most serious open problem in the project.
+
+Evidence tiers added (src/analyzer/team_evidence.py), ADDITIVE — is_member untouched,
+asserted. 103,430 rows: B_STRONG 69.4%, C_BEHAVIOURAL 24.8%, A_PROVEN 5.9%. Fanout cap
+for shared_funder pinned at 25 BEFORE any behavioural look, from the observed maximum team
+size of 23, because the funder fanout distribution is p95=2 / p99=9 / max=4,383 and a
+percentile cap would have excluded real three-wallet teams.
+
+FIRST READ, AND IT WAS WRONG. Earliest sell by a member of each tier, per coin:
+
+    B_STRONG        35s  [29s,  42s]   n=535 coins
+    C_BEHAVIOURAL  150s  [128s, 199s]  n=598 coins
+
+4.3x apart, CIs nowhere near touching. It says the weak tier is dragging the label.
+
+IT IS A GROUP-SIZE ARTIFACT. Those are MINIMA, and the tiers do not have equal membership:
+B_STRONG carries a median 11 members per coin against C_BEHAVIOURAL's 5. A minimum over 11
+draws is smaller than a minimum over 5 by construction. Comparing INDIVIDUAL wallets with
+no minimum taken:
+
+    B_STRONG        260s [257s, 264s]  n=4,375 wallets
+    C_BEHAVIOURAL   265s [248s, 280s]  n=1,839 wallets
+
+INDISTINGUISHABLE. Under the rule registered before looking — "if the tiers are
+indistinguishable the contamination is harmless for the purpose the label serves" — THE
+BEHAVIOURAL CRITERION IS VINDICATED and Part 3 (re-deriving is_team and the whole label
+chain) is NOT justified. Do not re-derive.
+
+WHAT THIS DOES AND DOES NOT SAY. It does not say the label correctly identifies teams. It
+says structurally-evidenced and behaviourally-admitted members SELL AT THE SAME TIME, which
+is what the label is used for. Two readings survive and this test cannot separate them:
+the behavioural criterion really is catching team members, or both groups are equally
+contaminated. Either way, sharpening the evidence would not move the exit signal.
+
+STILL OPEN, and separate: RECALL. Of 57 provably co-controlled trader-slots — wallets
+funded by the SAME TRANSACTION as another trader on the same coin, a positive set with zero
+behavioural input — only 17 (29.8%) are labelled team. That is a coverage gap, not a
+precision one, and n=57 is too small to act on. A_PROVEN is also too rare to measure at
+all: 477 coins but a median of 1 member each, 28 wallets with sell records.
+
+KEPT ANYWAY: the tiers are stored and cost nothing, so any future claim about "the team"
+can state which tier it means.
+
+FOURTH CONTROL-DISSOLUTION THIS SESSION, after the #26 partition, the #28 conservation gate
+and the #30 volume normalisation. Every one of the four had a clean, quotable, intuitive
+story attached before the check. The pattern is now explicit enough to state as a rule:
+A DIFFERENCE BETWEEN GROUPS IS AN ARTIFACT UNTIL THE GROUPS ARE SHOWN TO BE COMPARABLE —
+in size, in activity, in scale, and in how the statistic was aggregated.

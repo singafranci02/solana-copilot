@@ -567,6 +567,13 @@ CREATE TABLE IF NOT EXISTS team_members (
     score         REAL NOT NULL,
     is_member     INTEGER NOT NULL DEFAULT 0 CHECK (is_member IN (0,1)),
     evidence_json TEXT NOT NULL DEFAULT '{}',   -- {overlap, coord, coord_edges, funding, slot_offset...}
+    -- HOW WELL EVIDENCED, additive to is_member and never a substitute for it:
+    -- A_PROVEN (creator-funded, or funded in the same tx as another member — proof of
+    -- common control), B_STRONG (shared funder under the fanout cap, or a same-block
+    -- bundle edge), C_BEHAVIOURAL (bought and held; indistinguishable from patient
+    -- retail). 78.7% of members are admitted on the behavioural criterion alone, so
+    -- any claim about "the team" should say which tier it means. See team_evidence.py.
+    evidence_tier TEXT,
     computed_at   INTEGER NOT NULL,
     PRIMARY KEY (token_mint, wallet)
 );

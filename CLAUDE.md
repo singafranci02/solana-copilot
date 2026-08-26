@@ -251,6 +251,22 @@ the pump; a paid follower-count proxy for the same quantity will not do better.
 Never add a moon/10× head. Anything that only fires once the pump is visible in the price
 is **detection, not discrimination**, and has no value.
 
+## A difference between groups is an artifact until the groups are comparable
+
+Four results were dissolved by a control in one session (NEGATIVE_RESULTS #26, #28, #30,
+#31). Every one had a clean, quotable story before the check. Before believing any
+between-group difference, show the groups match on:
+
+  GROUP SIZE      a min/max over more members is smaller/larger by construction (#31:
+                  a 35s-vs-150s team-exit gap was 11 members/coin vs 5, nothing else)
+  SCALE           absolute SOL scales with coin volume (#30: a 46x "extraction" gap
+                  vanished as a share of volume)
+  ACTIVITY        busier coins have more of everything (#17, #24)
+  COMPOSITION     a residual class is not a class (#27: pooling retail with bots that
+                  carry 42.8% of trades cancelled two opposite real effects to zero)
+  ACCOUNTING      totals must conserve (#28: a payoff table failed by 1,645 SOL while
+                  showing a persuasive "team wins" headline)
+
 ## Team membership gate (team_detect.py)
 
 The membership score alone over-included badly (avg 86 "team" wallets/coin, max 628):
