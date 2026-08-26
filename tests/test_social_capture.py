@@ -38,3 +38,33 @@ def test_parse_whois_creation():
     assert abs(age - expected) <= 1
     assert parse_whois_creation("Registered on: 15.01.2020") is not None
     assert parse_whois_creation("no date") is None
+
+
+# ── self-hosted vs platform link (NEGATIVE_RESULTS #29) ──────────────────────
+
+def test_platform_links_are_not_self_hosted():
+    """A 'website' pointing at a social platform is a link, not a site the team built.
+    WHOIS on it returns the PLATFORM's age — x.com reads 33 years — which is why
+    website_domain_age_days was useless as a costly signal."""
+    from src.analyzer.social_capture import is_self_hosted
+    for host in ("x.com", "twitter.com", "t.me", "tiktok.com", "instagram.com",
+                 "youtube.com", "linktr.ee", "github.com", "pump.fun"):
+        assert is_self_hosted(host) is False, host
+
+
+def test_subdomains_of_platforms_are_also_excluded():
+    from src.analyzer.social_capture import is_self_hosted
+    assert is_self_hosted("myproject.notion.site") is False
+    assert is_self_hosted("gist.github.com") is False
+
+
+def test_a_teams_own_domain_is_self_hosted():
+    from src.analyzer.social_capture import is_self_hosted
+    assert is_self_hosted("eloncoin.fun") is True
+    assert is_self_hosted("solanacoinpump.top") is True
+
+
+def test_missing_domain_is_not_self_hosted():
+    from src.analyzer.social_capture import is_self_hosted
+    assert is_self_hosted(None) is False
+    assert is_self_hosted("") is False

@@ -309,6 +309,12 @@ CREATE TABLE IF NOT EXISTS bc_accumulation (
     bc_buy_count       INTEGER NOT NULL DEFAULT 0,
     bc_sell_count      INTEGER NOT NULL DEFAULT 0,
     total_sol_in       REAL NOT NULL DEFAULT 0.0,
+    -- SOL RECOVERED during the curve. 71.7% of curve buyers sell before migration, so
+    -- total_sol_in alone is gross spend, not cost, and treating it as a loss overstates
+    -- it badly. Its absence is why the TEAM's payoff was uncomputable (#28) — the sells
+    -- were already parsed and only their count kept. Forward-only: historical rows
+    -- cannot be recovered once the BC tx window has closed.
+    total_sol_out      REAL NOT NULL DEFAULT 0.0,
     accumulation_style TEXT CHECK (accumulation_style IN ('sniped','gradual','single',NULL)),
     PRIMARY KEY (token_mint, wallet_address)
 );

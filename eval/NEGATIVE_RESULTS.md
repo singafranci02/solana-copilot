@@ -1051,3 +1051,77 @@ TWO METHOD FAILURES, both caught by the gate rather than by review, both worth k
   The discarded first table read "team +5.81 mean, everyone else deeply negative": clean,
   quotable, matching every prior about this market. That is exactly why it needed the
   gate rather than a nod.
+
+---
+
+## #29 — the only costly signal we collect measures the wrong thing (2026-08-26)
+
+Signalling theory (Crawford-Sobel, already grounding V5_DESIGN) says cheap talk cannot
+separate types and only COSTLY signals can. #7 killed "is it a real project (website/X)"
+and that is exactly what the theory predicts: a website costs minutes. The untested
+question was whether a COSTLY version separates — and `website_domain_age_days` looked
+like one, because a three-year-old domain must have been bought and held before the coin
+existed.
+
+IT IS NOT MEASURING THE TEAM'S DOMAIN. It measures whatever host the link points at:
+
+    x.com          313 coins   median "domain age" 33.4 yrs
+    tiktok.com     129                             30.1
+    instagram.com  113                             22.2
+    nasa.gov        17                             28.9
+
+Distribution is bimodal — p10 = 1 DAY, median = 19.6 YEARS — because it mixes "the team
+registered a domain" with "the team pasted a social link".
+
+Tested anyway against team revealed target (strategy, not price), 621 classic organic
+coins: has_website gap -6.48 [-15.17,+0.88], has_twitter -1.08 [-11.85,+10.78], domain
+age +3.94 [-0.42,+11.47]. All null. Registered prediction was "cheap shows nothing,
+costly separates" — the cheap half held, the costly half did not, which under that
+pre-registration means the mechanism is unsupported. But the honest reading is that the
+COSTLY SIGNAL WAS NEVER TESTED, because the variable is not one.
+
+CORRECTED TEST IS SUSPENDED, not answered: excluding platform hosts leaves 59 coins
+against a 120 gate. Among those 59 the median self-hosted domain age is 1.01 years with
+p90 30.7 — the exact contrast a real test would want, and not enough of it.
+
+FIXED FORWARD: social_capture.py now records `website_self_hosted` and runs WHOIS ONLY
+on self-hosted domains (it was spending a network round trip to learn that x.com is old).
+Historical rows cannot be repaired — social state is point-in-time.
+
+---
+
+## #30 — conditioning payoffs on "is the coin running" is a SCALE artifact; the extraction RATE is constant (2026-08-26)
+
+#28 found profit rises with how many coins a wallet trades. This asked whether the coin's
+own environment moves that gradient — the hypothesis being that a dispersed cap table or
+a coin that is visibly running changes the game.
+
+RAW, it looked emphatic. Split on early crowd arrival (median 234 wallets), post-grad-only
+payoffs, conservation-clean:
+
+    transient       LOW -11.53   HIGH -60.79   gap -49.25
+    infrastructure  LOW  +8.41   HIGH +33.46   gap +25.05
+
+"Popularity is where extraction happens" — clean, intuitive, and WRONG. High-arrival coins
+trade 941 SOL median against 366 for low-arrival, 2.6x. Expressed as a share of the coin's
+OWN volume the strata are indistinguishable:
+
+    class            LOW arrival                 HIGH arrival
+    transient       -0.0068 [-0.0154,+0.0014]   -0.0060 [-0.0094,-0.0025]
+    occasional      -0.0035 [-0.0077,+0.0009]   -0.0037 [-0.0060,-0.0014]
+    frequent        -0.0005 [-0.0096,+0.0107]   -0.0049 [-0.0095,-0.0002]
+    infrastructure  +0.0294 [+0.0127,+0.0488]   +0.0233 [+0.0122,+0.0346]
+
+THE CONDITIONING HYPOTHESIS IS DEAD; a better result replaces it. INFRASTRUCTURE EXTRACTS
+A NEAR-CONSTANT ~2.4% OF EVERY COIN'S TRADED VOLUME, CI excluding zero in both strata,
+whether or not the coin is running. A rate generalises where a conditional absolute number
+does not, and it is the first quantity here that behaves like a market constant.
+
+NOT TESTED, stated so it is not mistaken for tested: the CONCENTRATION split
+(top3_holder_pct; raw infrastructure +35.16 dispersed vs +5.96 concentrated) was NOT
+re-run under volume normalisation. Given the arrival split dissolved completely, the
+prior should be that concentration is the same artifact until someone shows otherwise.
+Do not quote the raw concentration numbers.
+
+THE LESSON, third time this session after the #26 partition and the #28 conservation gate:
+an absolute-SOL difference between strata is a scale statement until it is normalised.

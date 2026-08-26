@@ -126,3 +126,20 @@ def test_bc_walk_passes_its_budget_to_the_client():
     from src.analyzer import bc_reconstruct
     src = inspect.getsource(bc_reconstruct.reconstruct_bc_holders)
     assert "max_pages=BC_WALK_PAGES" in src
+
+
+def test_curve_sell_proceeds_are_recorded_not_just_counted():
+    """The leg that made the team's payoff uncomputable (#28). 71.7% of curve buyers
+    sell before migration; keeping only bc_sell_count throws away what they recovered,
+    which turns gross spend into a fake loss."""
+    p = classify_accumulation(
+        [_swap("W", "buy", 10.0, 1.0, 100, 1), _swap("W", "buy", 5.0, 1.0, 110, 2),
+         _swap("W", "sell", 12.0, 1.0, 200, 3)], token_created_at=90)
+    assert p.total_sol_in == 15.0
+    assert p.total_sol_out == 12.0        # was silently discarded before
+    assert p.bc_sell_count == 1
+
+
+def test_no_curve_sells_means_zero_proceeds():
+    p = classify_accumulation([_swap("W", "buy", 3.0, 1.0, 100, 1)], token_created_at=90)
+    assert p.total_sol_out == 0.0

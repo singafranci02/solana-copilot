@@ -64,6 +64,16 @@ support is that **the regulars win**.
 And it fits the point above about direction: the wallets that sell when the team sells
 are the same ones that profit. The wallets that buy into it are not.
 
+**The regulars take a steady cut of everything.** Wallets that trade hundreds of coins
+extract about **2.4% of every coin's total trading volume** — and that rate barely moves
+whether the coin is quiet or busy, popular or ignored. It behaves like a toll rather than
+a bet.
+
+We first thought busy coins were where the damage happened, because the raw losses there
+are much bigger. They are — but only because busy coins trade about 2.6× more money. Per
+SOL traded, a quiet coin and a hyped one treat you the same. That is worth knowing before
+chasing anything that looks like it is running.
+
 **We cannot yet say whether the team makes money.** Not for analytical reasons — we
 simply do not record enough. The team buys during the bonding curve, and we only have
 that data for 39% of coins; where we do have it, we record how many times a wallet sold
@@ -101,6 +111,12 @@ Each of these cost real time. They are written down so they only cost it once.
   of attention than any follower count, and it does not predict the pump either.
 - **"Is it a real project?"** Coins with a website and a Twitter do slightly *worse*, not
   better. Memecoins pump because they are memes.
+- **"Does a serious team give itself away?"** Still genuinely open. The test needs a
+  signal that costs something to fake — a domain registered long before the coin, say.
+  We thought we had one; it turned out to be measuring the age of *x.com* and *tiktok*
+  for every coin that linked to a social profile instead of its own site. Now fixed
+  going forward, but only 59 coins in the history have a real self-hosted domain, which
+  is too few to answer it.
 
 The pattern across all of them: **structure in this market is real, measurable, and
 persistent — and it does not convert into a way to make money going long.**
