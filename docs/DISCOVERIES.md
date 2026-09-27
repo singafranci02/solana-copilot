@@ -151,8 +151,18 @@ if the collector is switched off — you cannot go back and ask what a website l
 last Tuesday. Roughly 98% of stored rows are the re-derivable kind; the irreplaceable
 kind is well under 1% of the database and costs almost nothing to keep.
 
-**The collectors are currently PAUSED** (see `logs/PAUSE_STATE.md`). Every day paused
-permanently loses the non-recoverable rows above.
+**Collectors RUNNING again from 2026-09-27**, after 34 days paused. That pause cost
+roughly **33,200 graduations never seen** (~1,470 of them classic) — for scale, the entire
+classic research population is 1,560 coins, so a month of running would have close to
+doubled it. The on-chain part could have been re-derived; the holder, social and market
+snapshots could not. They are simply gone.
+
+**They are running PARTIALLY DEGRADED** — see `logs/DEGRADED_WINDOW.md`. The Solana
+Tracker key expired during the pause, so bonding-curve records, buyer records and
+market-state-at-graduation are NOT being collected for coins graduating right now, and
+cannot be backfilled later. The swap tape, holders and social capture are unaffected.
+The trap to watch: a coin missing bonding-curve data looks like a *thin coin*, not a
+broken feed — that exact confusion cost 387 coins once before.
 
 ### How much we hold
 
