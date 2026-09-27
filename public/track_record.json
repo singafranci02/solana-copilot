@@ -1,5 +1,5 @@
 {
- "generated_at": 1787080236,
+ "generated_at": 1790509648,
  "live_since": 1783980000,
  "prewarn": {
   "summary": {
@@ -8,21 +8,473 @@
    "correct": 0,
    "precision": null,
    "pending": 0,
-   "ungradable": 0
+   "ungradable": 0,
+   "ceased_trading": 0
   },
   "alerts": []
  },
  "exit_alarm": {
   "summary": {
-   "fired": 733,
-   "graded": 233,
-   "correct": 206,
-   "precision": 0.884,
-   "pending": 447,
-   "ungradable": 53
+   "fired": 778,
+   "graded": 263,
+   "correct": 230,
+   "precision": 0.875,
+   "pending": 6,
+   "ungradable": 53,
+   "ceased_trading": 456
   },
-  "median_saved_pct": 74.3,
+  "median_saved_pct": 72.3,
   "alerts": [
+   {
+    "mint": "J6kZSxkbT7uMgUWu7J3Ko6JuoNz6LLFRhNnhvfUt2854",
+    "symbol": "TILLY",
+    "alerted_at": 1787566333,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "9MZEDh7F4FBco3c9bb8Hhe2k8w2S9juhZxPKAb2SExMd",
+    "symbol": "9MZEDh7F",
+    "alerted_at": 1787556496,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "2aqFR3WxWF79FHB1WS87HkKFyWSLktxjZeP353Mbi1TA",
+    "symbol": "ANON",
+    "alerted_at": 1787511953,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.322,
+    "exit_saved_pct": 67.8,
+    "collapse_followed": true
+   },
+   {
+    "mint": "HrtGoDKSZszW2bjQcesuBEiNSw1A3NjZ88uAtzzXpump",
+    "symbol": "PAX",
+    "alerted_at": 1787511794,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "3e334VTB3acScB83WL7qAbf3UfwepzJ6QKnTe5v25FQw",
+    "symbol": "gamerfaroe",
+    "alerted_at": 1787510378,
+    "minute_offset": 2,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "wrong",
+    "price_1h_after_vs_alert": 3.906,
+    "exit_saved_pct": -290.6,
+    "collapse_followed": true
+   },
+   {
+    "mint": "AQxWBfkqKdXQgtr1x9eryHqFBZrFteKrM38oNtRvpump",
+    "symbol": "CATEOS",
+    "alerted_at": 1787498164,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "AxBrCNUnJ42h5EeKeqFcjXgRDz6CDWcEEFFSMbGcABkR",
+    "symbol": "$SolCat",
+    "alerted_at": 1787444440,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.709,
+    "exit_saved_pct": 29.1,
+    "collapse_followed": true
+   },
+   {
+    "mint": "ENsrjo3Pg1joSqvprkKWf7sctzb9QU7ZgmhN73Rjis9T",
+    "symbol": "APE",
+    "alerted_at": 1787443670,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.154,
+    "exit_saved_pct": 84.6,
+    "collapse_followed": true
+   },
+   {
+    "mint": "8ont4auqyUv5hJ1MH9pKRuHhfnpGfErM1nBjmkQTd3wo",
+    "symbol": "$VIP",
+    "alerted_at": 1787439803,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.878,
+    "exit_saved_pct": 12.2,
+    "collapse_followed": false
+   },
+   {
+    "mint": "3uZpCyWBrCyvL4BMVgtgtxiPJm73fzxTegxrwUu8pump",
+    "symbol": "LUCKY",
+    "alerted_at": 1787436729,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "wrong",
+    "price_1h_after_vs_alert": 1.404,
+    "exit_saved_pct": -40.4,
+    "collapse_followed": true
+   },
+   {
+    "mint": "B3STkcbfnyVQUQARru4nu2pn1GdbB3uLmj7SME5tpump",
+    "symbol": "NIGGERS",
+    "alerted_at": 1787434363,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "HpPPdvcPCUSVuQiHNzf3cDgtbLhRJ5oHvck9mk4wpump",
+    "symbol": "FIRSTCAT",
+    "alerted_at": 1787419838,
+    "minute_offset": 3,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.247,
+    "exit_saved_pct": 75.3,
+    "collapse_followed": true
+   },
+   {
+    "mint": "8JYZ5bjsMZWBmZhF7FgB7XdYQEB4DeHH6t2xbScGpump",
+    "symbol": "jeffery",
+    "alerted_at": 1787417656,
+    "minute_offset": 2,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.703,
+    "exit_saved_pct": 29.7,
+    "collapse_followed": true
+   },
+   {
+    "mint": "279WqozGZuriA8YPvo5AQCwgum6qbyUSzSGnFrdypump",
+    "symbol": "279WqozG",
+    "alerted_at": 1787416994,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.472,
+    "exit_saved_pct": 52.8,
+    "collapse_followed": true
+   },
+   {
+    "mint": "6gJpoMt2kMPxs4pAAgg7cgZRJ6jDSGSWuaLXBbmac4gg",
+    "symbol": "ANSEMHUB",
+    "alerted_at": 1787402523,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.415,
+    "exit_saved_pct": 58.5,
+    "collapse_followed": true
+   },
+   {
+    "mint": "E4wejXpbkSw83NcjocLQF2jo15adtfb9kTJCR2TvSG37",
+    "symbol": "$CELLYCOIN",
+    "alerted_at": 1787399509,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "AtifcdqN2LutV5pkwjbtZtrxmu7wRqYfwrx1r3e7pump",
+    "symbol": "SWOGE",
+    "alerted_at": 1787398461,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.298,
+    "exit_saved_pct": 70.2,
+    "collapse_followed": true
+   },
+   {
+    "mint": "GNYZqt9h2ZW7Y9JDtrfQC397ujTAv8ULgtTqXhhgpump",
+    "symbol": "ELONCOIN",
+    "alerted_at": 1787398372,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "jKbCPTV1idoEWeQMWRuU1zAANf9a9T42xG59tdfpump",
+    "symbol": "GUT",
+    "alerted_at": 1787387906,
+    "minute_offset": 3,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "BtFw4HXDrnRMfTHU1TBm8fRtxF7jRTAsQMYoH3bPpump",
+    "symbol": "BtFw4HXD",
+    "alerted_at": 1787380904,
+    "minute_offset": 2,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "FbPyP9v9uvVFRRT4KGe65Qj3kKW6Muoh531sdZutpump",
+    "symbol": "CAT",
+    "alerted_at": 1787371703,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.088,
+    "exit_saved_pct": 91.2,
+    "collapse_followed": true
+   },
+   {
+    "mint": "E8cqgjpEfM3iuArpVpXyPjTQwfgfB4vkJo5oH33zpump",
+    "symbol": "ELONCOIN",
+    "alerted_at": 1787347064,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.587,
+    "exit_saved_pct": 41.3,
+    "collapse_followed": true
+   },
+   {
+    "mint": "DwtXVuEDi4jsjjdWqC54ofPdRWKpkm3BLDEP85WRpump",
+    "symbol": "PIZZAGUY",
+    "alerted_at": 1787340182,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.02,
+    "exit_saved_pct": 98.0,
+    "collapse_followed": true
+   },
+   {
+    "mint": "7vsJBBmRFBd7XgZm8XAwyRumGcFDKnyQdb9gTsDTpump",
+    "symbol": "CHAN",
+    "alerted_at": 1787337741,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.19,
+    "exit_saved_pct": 81.0,
+    "collapse_followed": true
+   },
+   {
+    "mint": "CNYnAwK1bd6EUtKrAZRroyz3yywctBRMVHd5XobUpzHw",
+    "symbol": "CRAZY",
+    "alerted_at": 1787335178,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.139,
+    "exit_saved_pct": 86.1,
+    "collapse_followed": true
+   },
+   {
+    "mint": "9HC9pchPikhAg5CuQxiUFexJe89G8MBfPw4Xx3DLpump",
+    "symbol": "9HC9pchP",
+    "alerted_at": 1787315398,
+    "minute_offset": 3,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.405,
+    "exit_saved_pct": 59.5,
+    "collapse_followed": false
+   },
+   {
+    "mint": "5rgXYZoaFXbc4L2ZUkV6V8iV66Jbd2w5oXL2XGvL5tsC",
+    "symbol": "MIM",
+    "alerted_at": 1787307126,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.761,
+    "exit_saved_pct": 23.9,
+    "collapse_followed": true
+   },
+   {
+    "mint": "7bQQgwnNf1qPBdTcuouKtYthsHaGLxxs2X38fgzBTq2w",
+    "symbol": "ANSEM6900",
+    "alerted_at": 1787303371,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.818,
+    "exit_saved_pct": 18.2,
+    "collapse_followed": false
+   },
+   {
+    "mint": "6VHn2bKf7C9r3F6zoJ8wyuXEaRBEHrtaKsXcF9HVjsRs",
+    "symbol": "MEMEFI",
+    "alerted_at": 1787301586,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "86JF1S58ZNT7rHhpgjzDuNxcC1PMYkECDuoRQoj5Scy5",
+    "symbol": "MEMEFI",
+    "alerted_at": 1787301548,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "wrong",
+    "price_1h_after_vs_alert": 1.926,
+    "exit_saved_pct": -92.6,
+    "collapse_followed": true
+   },
+   {
+    "mint": "E5peneUkvKstns3LYZCkq2mB8uCS6kL9dP3RmZNYpump",
+    "symbol": "GOLDEN",
+    "alerted_at": 1787250310,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "H11sRQprA2Z7Ur8gdYSVgWqsdueFAgCpM5fXx46GVvrn",
+    "symbol": "YESDOG",
+    "alerted_at": 1787247672,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.241,
+    "exit_saved_pct": 75.9,
+    "collapse_followed": true
+   },
+   {
+    "mint": "9CcEUZ8WChzkexFuYhogbfFf7PmhCde1fweDUa4hddGz",
+    "symbol": "9CcEUZ8W",
+    "alerted_at": 1787241333,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "wrong",
+    "price_1h_after_vs_alert": 1.172,
+    "exit_saved_pct": -17.2,
+    "collapse_followed": true
+   },
+   {
+    "mint": "FQmLU3Dsuc1r6yydXJ1gxzmhJpJoW57xEASDUj91pump",
+    "symbol": "MOONSHOT",
+    "alerted_at": 1787156816,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "FX5JK7kb9p5Ln2xkkT7UFUaGVB1S8uaNeZS54Mxdpump",
+    "symbol": "fun",
+    "alerted_at": 1787156508,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "4uuxPfEdy2ZHhgux9zrRHtsbVx9yrnDrtLLAPWhmdKSE",
+    "symbol": "FARTBULL",
+    "alerted_at": 1787149783,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "Bh3zKbJTY3bcajxYzu4nfzByeW1ztk3aDWCvq9uqpump",
+    "symbol": "CLANKER",
+    "alerted_at": 1787117020,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.551,
+    "exit_saved_pct": 44.9,
+    "collapse_followed": false
+   },
+   {
+    "mint": "5xe24cPXcEj1hKLrUBzgP3P1dUYp1N5afDheYde8sfGa",
+    "symbol": "5xe24cPX",
+    "alerted_at": 1787108351,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "ceased_trading"
+   },
+   {
+    "mint": "593nS9yVmVHr3xN9REetTDSqfGNJggTsoQUVU4ympump",
+    "symbol": "@ansem",
+    "alerted_at": 1787107026,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "wrong",
+    "price_1h_after_vs_alert": 2.996,
+    "exit_saved_pct": -199.6,
+    "collapse_followed": true
+   },
+   {
+    "mint": "GVcdHB2tq4aJnskWPF84q8q9n8c9qpHJzgG5RBsbk8x8",
+    "symbol": "GVcdHB2t",
+    "alerted_at": 1787095163,
+    "minute_offset": 2,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.082,
+    "exit_saved_pct": 91.8,
+    "collapse_followed": true
+   },
+   {
+    "mint": "AWrGStuwMeJGpRV1xVqYrTedVFPLnGUzmNLz7LzyWBsT",
+    "symbol": "DOGUE",
+    "alerted_at": 1787094733,
+    "minute_offset": 10,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.13,
+    "exit_saved_pct": 87.0,
+    "collapse_followed": true
+   },
+   {
+    "mint": "CcFVSzr9R4HioBCSZKLHT9eYGdAA4Xk9NqeR3qMVUzbG",
+    "symbol": "BULLANA",
+    "alerted_at": 1787094422,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.442,
+    "exit_saved_pct": 55.8,
+    "collapse_followed": true
+   },
+   {
+    "mint": "AjuxNxNUHPDpgG1mRXYqDwvUWWzWX73VEHkjWV1qiHS",
+    "symbol": "YUNC",
+    "alerted_at": 1787085667,
+    "minute_offset": 1,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.259,
+    "exit_saved_pct": 74.1,
+    "collapse_followed": true
+   },
+   {
+    "mint": "Ahpr5qYs4Cg7prsit7c4qutJ2EqXTrCyPnXFi4aQpump",
+    "symbol": "AINSTEINS",
+    "alerted_at": 1787085454,
+    "minute_offset": 5,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "correct",
+    "price_1h_after_vs_alert": 0.515,
+    "exit_saved_pct": 48.5,
+    "collapse_followed": true
+   },
+   {
+    "mint": "9HNEutCZLoo6GZWQTmAgVvbtmLGV1mdeR8X3HWTooYXt",
+    "symbol": "BABYANSEM",
+    "alerted_at": 1787082913,
+    "minute_offset": 0,
+    "claim": "team is exiting \u2014 price not yet broken",
+    "outcome": "wrong",
+    "price_1h_after_vs_alert": 1.576,
+    "exit_saved_pct": -57.6,
+    "collapse_followed": true
+   },
    {
     "mint": "7ip9UNFKnWvhr8b2ib5MaC7xYAnfUZW4FVSED5Z8EYdE",
     "symbol": "GATE",
@@ -252,7 +704,7 @@
     "outcome": "correct",
     "price_1h_after_vs_alert": 0.472,
     "exit_saved_pct": 52.8,
-    "collapse_followed": false
+    "collapse_followed": true
    },
    {
     "mint": "DHnsJxThwCQhqqRsopMapu12tcaiKEjU9MtWvUZz9QTd",
@@ -274,7 +726,7 @@
     "outcome": "correct",
     "price_1h_after_vs_alert": 0.388,
     "exit_saved_pct": 61.2,
-    "collapse_followed": false
+    "collapse_followed": true
    },
    {
     "mint": "ARqq2Z23ZDUyqFtcH8AFYGS7nDQf4Ta6fsvz1UFoEzvw",
@@ -579,7 +1031,7 @@
     "alerted_at": 1786965179,
     "minute_offset": 6,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3imTUGdpxm1aCFkNjAHSzXxoaETX8EUtsVmgs8DDLbUh",
@@ -590,7 +1042,7 @@
     "outcome": "correct",
     "price_1h_after_vs_alert": 0.028,
     "exit_saved_pct": 97.2,
-    "collapse_followed": false
+    "collapse_followed": true
    },
    {
     "mint": "G8fPzYYkpUSoXyaihxP5UUTzQ9CaPzQkLofMoXPNpump",
@@ -788,7 +1240,7 @@
     "outcome": "correct",
     "price_1h_after_vs_alert": 0.779,
     "exit_saved_pct": 22.1,
-    "collapse_followed": false
+    "collapse_followed": true
    },
    {
     "mint": "JBQtnQNxA4HwF1RE3mAmkAgJSmBoeR6UC6XoxN2Tpump",
@@ -895,7 +1347,7 @@
     "alerted_at": 1786455468,
     "minute_offset": 1,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5fGoYsDtVXziHjQqZjbWXMmpS7eCsLRMpEw1sLvrpump",
@@ -903,7 +1355,7 @@
     "alerted_at": 1786455231,
     "minute_offset": 1,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BEMnzWDj6c9eZnrft77Ahgve6mksqpw16GWLkxUFDog",
@@ -911,7 +1363,7 @@
     "alerted_at": 1786452078,
     "minute_offset": 0,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G98Ee3RuSVyzMTo73qpnRf988aqpWzPii3d7H3rGpump",
@@ -919,7 +1371,7 @@
     "alerted_at": 1786447289,
     "minute_offset": 0,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "NEW2SaM1utjkVU7hs6DQe9YGjhpvUyHZ2k5B5y4TooE",
@@ -993,7 +1445,7 @@
     "alerted_at": 1786363768,
     "minute_offset": 10,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8UCM6vPAP4ieACXWwCDWQmjPVa3tauKuMiHGKVjUs2YQ",
@@ -1001,7 +1453,7 @@
     "alerted_at": 1785916192,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "pEREzg4G6aSXf7b8YA2qVbQcyvAjbqYJhr96zCKpump",
@@ -1055,7 +1507,7 @@
     "alerted_at": 1785866127,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AhVE3k8ZJcn2YN1TqRLfR63NFWgcaZHVA3NMCkWKVmvL",
@@ -1512,7 +1964,7 @@
     "alerted_at": 1785502360,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HuZ2yj2H4crjHt43PieWS5iSQ5p2G6BFnEHvMFaUpump",
@@ -1561,7 +2013,7 @@
     "alerted_at": 1785432958,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EqTTEiJQJqMhKesEv5JzNH6abbgZfakYkBpVXsHypump",
@@ -1569,7 +2021,7 @@
     "alerted_at": 1785431854,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7QjEbsvcgRAAyHkyDjHVCB6u3xqJ1Fhf8xiNAZjxpump",
@@ -1762,7 +2214,7 @@
     "alerted_at": 1785267014,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ELoNpmG9iBEbiWvzT1AF3KKLuYWxCf1o3ZX7AoFAWpYx",
@@ -1819,7 +2271,7 @@
     "alerted_at": 1785211126,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9jzGAPYLEQYvXch2mjF9xxK2x3PBufveWdcUB3B9pump",
@@ -1849,7 +2301,7 @@
     "alerted_at": 1785192660,
     "minute_offset": 40,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3F4x5unCVMEhxsvs98v8VfzTT1u9oYmCXTfdDKxru7ms",
@@ -1868,7 +2320,7 @@
     "alerted_at": 1785162873,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FFSUGdy2dYcRyQvqDwrtxYNwFgXemAcY6SCDgTaXpump",
@@ -1911,7 +2363,7 @@
     "alerted_at": 1785094920,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "81a5uAwiKExSKDqAZDb7GreQFFcEU1o3hKDPyYmqpump",
@@ -1927,7 +2379,7 @@
     "alerted_at": 1785082793,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9cw8n593XBGJ1eJuFJA9F89KmmVwdSNc6TDLFS1zpump",
@@ -1935,7 +2387,7 @@
     "alerted_at": 1785070464,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BiZcprpAUMJLvzHNu5zRzdpphKKeUNe8gYCm3yQ8pump",
@@ -1943,7 +2395,7 @@
     "alerted_at": 1785054198,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7SPbnL2TZx2bvfXTozSSaP9jmEraSesooyMdJnsgpump",
@@ -1962,7 +2414,7 @@
     "alerted_at": 1785026713,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BWdjTQrpgjyFCnHkhLfc2UKxhGsLwCPSfdaQ8UzYpump",
@@ -1970,7 +2422,7 @@
     "alerted_at": 1785023872,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "E8xFHyuyXmkgLEMw5ZVxgcXgqC1HFpZodRpGZQVMpump",
@@ -1978,7 +2430,7 @@
     "alerted_at": 1785023311,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J6UWpPZrArbndGtkmATGbfVGfwEmb6X9Vv2zdymmTpDE",
@@ -1986,7 +2438,7 @@
     "alerted_at": 1785021145,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "68cQjmjDA9xmAgyVxQxNatNsNFivDwdcwq4DqttF7NCr",
@@ -1994,7 +2446,7 @@
     "alerted_at": 1785020847,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Bg8oaBkML58WuKst1C3FJoqw9fbFKi2q3mYLzCn2pump",
@@ -2002,7 +2454,7 @@
     "alerted_at": 1785020411,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HtugGrFudaCPkNqjeZANYSexeJeqH4ojk3vhho1ydLyg",
@@ -2010,7 +2462,7 @@
     "alerted_at": 1785020042,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HQ7i1UAWKdsZB42iYkQKxvXFmGDBkXecsgjyF4Yrpump",
@@ -2018,7 +2470,7 @@
     "alerted_at": 1785019711,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Dx9ER6reUa7VP4dN8BUQB11PKGrdwXrXdU7pCpPfpump",
@@ -2026,7 +2478,7 @@
     "alerted_at": 1785019366,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6saBQLxjREAELkQgn6Tm7bALRbgWtSRv9pv3UJggpump",
@@ -2034,7 +2486,7 @@
     "alerted_at": 1785018987,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Af3Ua5KAZbU9dhHaCwewe1PyMuKivAqmFyjE5Yrypump",
@@ -2042,7 +2494,7 @@
     "alerted_at": 1785018629,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9DhW3f3Gu9hepVur2LXzqisQ3AkaZziQxgDGCxRQpump",
@@ -2050,7 +2502,7 @@
     "alerted_at": 1785018608,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7ASuZm3VNSE2PJEGs9HP2uioW6BNCjRMcLa7NoBFkiCy",
@@ -2058,7 +2510,7 @@
     "alerted_at": 1785017900,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J4LsJqLDqfVkvHEnvC5HW2iUBAbkTbWUseDXEoTvpump",
@@ -2066,7 +2518,7 @@
     "alerted_at": 1785017190,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6Ex4X687md5qHzGboYkGdjzpQr38MhtH6m7CjS7mpump",
@@ -2074,7 +2526,7 @@
     "alerted_at": 1785016520,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3WpdoQbr54eJ463cgQtRmmvMTC9ev9hs4CTMwp3Zpump",
@@ -2082,7 +2534,7 @@
     "alerted_at": 1785016187,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HnaG7hDFGJjMiQwgNKNbrt1ggBvuF8os4XfdjkkBpump",
@@ -2090,7 +2542,7 @@
     "alerted_at": 1785015869,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "57UG6iDPeajMTi9GjRrWuR6Hamnb5drXERmYs8Bvpump",
@@ -2098,7 +2550,7 @@
     "alerted_at": 1785014086,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GqbRZqRguRF8HHuV9m7KhL19vqSjg9Wfu2vzPAbZdE3E",
@@ -2106,7 +2558,7 @@
     "alerted_at": 1785013558,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "C6Qbykvinm19Qrf9m87whmHAr4yUdykWPiesoKUDpump",
@@ -2114,7 +2566,7 @@
     "alerted_at": 1785013423,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9hnwGFCrtDbVt3z5ZhPXeJq4Zvnr9Uz4VuTYFb43pump",
@@ -2122,7 +2574,7 @@
     "alerted_at": 1785013109,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7cLW2ptCK9ePyTKumtSK1DNzhnJKHZvrJLbzHTEuHmN2",
@@ -2130,7 +2582,7 @@
     "alerted_at": 1785013054,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AMgRJuTL3FPfF2qJX4pRprFjVyfWZfQNEgH64eojpump",
@@ -2138,7 +2590,7 @@
     "alerted_at": 1785012491,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "pVVtRpUm1fw8KUatT82eMiN42eaApY6MAfA7Yx6pump",
@@ -2146,7 +2598,7 @@
     "alerted_at": 1785012183,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5FGHo8bavVHLyppzm2nTvbmS23cytLv1Gond7HxXaxCC",
@@ -2154,7 +2606,7 @@
     "alerted_at": 1785012139,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "YLQ54cDcayLTVFrvq2zMY3BZhRkANWwj4Lujn8xpump",
@@ -2162,7 +2614,7 @@
     "alerted_at": 1785011633,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "64TbxQuRnx9z2ydJZwjH3ZZUTB8wXUytqiT3zq9hpump",
@@ -2170,7 +2622,7 @@
     "alerted_at": 1785011394,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BnRBN6rrw9kiDw7vQpAApqKG2ThCgYszaV4oh4AnaF71",
@@ -2189,7 +2641,7 @@
     "alerted_at": 1785009012,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2wREZKT4KFNTKCVRdWo6LjzCW9vmRJUxNTKVVgfZpump",
@@ -2197,7 +2649,7 @@
     "alerted_at": 1785008689,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "54MgvWfoBpwfGroq2BjdTiuWBCu4xABWvviBZToSoAyp",
@@ -2205,7 +2657,7 @@
     "alerted_at": 1785008401,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GY9Fk3yi8QDdF8KFgNZZsHwDUoxurpJ3DQnAPpEHpump",
@@ -2213,7 +2665,7 @@
     "alerted_at": 1785007784,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2v4QBNHWP5e9iCZ7r4qLu6PWESbgBhWMa4uGrzWRpump",
@@ -2221,7 +2673,7 @@
     "alerted_at": 1785007458,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CaDtBqVnH668G67NEoX74Ze8cUtGVdTxvM8q46pwpump",
@@ -2229,7 +2681,7 @@
     "alerted_at": 1785007377,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CjyiWPcEb6WdExP9nYhkZ9FqsbVSyCwDQiJ3mwTpump",
@@ -2237,7 +2689,7 @@
     "alerted_at": 1785006995,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4nJX36pft4DoZzepzeQgc25LMcAUeaxVu368wdJepump",
@@ -2245,7 +2697,7 @@
     "alerted_at": 1785006765,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "wYoQjiuQYZRKdQSPt626nLAKAQuSCmwYT9RgRaxpump",
@@ -2253,7 +2705,7 @@
     "alerted_at": 1785006692,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GjLq5cbCv1E5c5V9oPCM8oUZHmc4s2RfAar2nhQspump",
@@ -2261,7 +2713,7 @@
     "alerted_at": 1785006322,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7eQWysgoUQqihfZwQfCGGkZQELTkVcV9uz38K8Trpump",
@@ -2269,7 +2721,7 @@
     "alerted_at": 1785006021,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FqgCtJs9guLLaYJLW3JxWWyf1zUs2VCFkY9ke8XQkipN",
@@ -2288,7 +2740,7 @@
     "alerted_at": 1785005922,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FwYw8ujR1MAmpRufUpc5Pudt1Qbxo4RB8pgTFNnNjDaB",
@@ -2296,7 +2748,7 @@
     "alerted_at": 1785005761,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BkUcopHMm78qoixghvfUza7aieG1zxCz6ecFgJtFDgKa",
@@ -2304,7 +2756,7 @@
     "alerted_at": 1785005582,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4itF5ddLSxtDDUYRE95Cz1HSXj2MhjkwpAmFDfsipump",
@@ -2312,7 +2764,7 @@
     "alerted_at": 1785005359,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HnuUUsdvxjxZrCkFN8cdYTCxLQxgFaMbCJ3od5jVtFvk",
@@ -2320,7 +2772,7 @@
     "alerted_at": 1785005282,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BcJQRYTyU4xwp3z3NwAofW23a97NiQTZNpC2TyY1pump",
@@ -2328,7 +2780,7 @@
     "alerted_at": 1785005132,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DMVcn7NpMCQfQkn1cqM69xHk1KRf3uerKj26prqopump",
@@ -2336,7 +2788,7 @@
     "alerted_at": 1785004795,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "37MLA1gxS49N84cHPyhibam3KKYBCga1DBkKhXXFpump",
@@ -2344,7 +2796,7 @@
     "alerted_at": 1785004453,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HeK3mfbn2QkMPUtWr2PnY2eSbTET5PfKrjgQcDvdN7XM",
@@ -2352,7 +2804,7 @@
     "alerted_at": 1785003138,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G389qRrQtfNsv3mXi6JWDjySJ6dzLKaieNTsuhZ8pump",
@@ -2360,7 +2812,7 @@
     "alerted_at": 1785003106,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3gxwNoFtPzcigvXpCmv2KYqAt6uPJxfERBgMvTBqpump",
@@ -2379,7 +2831,7 @@
     "alerted_at": 1785001848,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HHoMEUmAeavmZNqm41YbTxoF5Dgs22JiezqqzDShfjwg",
@@ -2387,7 +2839,7 @@
     "alerted_at": 1785001505,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6NaPfRNszY8imTSrJ8yUEyX5GeHP6SLagFVUnBtwpump",
@@ -2395,7 +2847,7 @@
     "alerted_at": 1785000821,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8EXqWnkzSwvN79FQ6mv4fv6AmH8sYggeoGBeQWGLaCz5",
@@ -2403,7 +2855,7 @@
     "alerted_at": 1785000406,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HriPDqoN64x4dpZk46fVDRxccGV2oFcdSBYnaQy5pump",
@@ -2411,7 +2863,7 @@
     "alerted_at": 1785000101,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BkEoiy4DoDNzFM9zNWWbpRgpsPnW19H55QEkJh3aD6HA",
@@ -2419,7 +2871,7 @@
     "alerted_at": 1784999815,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Huc4dMs8YyiPjLNAwMb2TzGV8GxiV74mBh8Q6WZKpump",
@@ -2427,7 +2879,7 @@
     "alerted_at": 1784999145,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HwYb1BrzaVwUnsQ1k9ecJfrJr35uEDppxLJTX9Wxpump",
@@ -2435,7 +2887,7 @@
     "alerted_at": 1784998009,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3mToN9685h4vWPVhhS8Uyf55uB5Br1oxQ67SmK26pump",
@@ -2443,7 +2895,7 @@
     "alerted_at": 1784997668,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6yRMEfLAxAuXsQxgkbNufjDA8EJvg3b4p1tLyZi6pump",
@@ -2451,7 +2903,7 @@
     "alerted_at": 1784997153,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2bhzjmRfyeksw3tNWHBvs9broyfp8LucyQgatQLvpump",
@@ -2459,7 +2911,7 @@
     "alerted_at": 1784995638,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7XgvStg47xQTE9HjsK4JEmpwK77x1zjKE6Hke4LHpump",
@@ -2467,7 +2919,7 @@
     "alerted_at": 1784995315,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8fSUpBWPzpjGG1kuJFxayj7SEx6JHgznLPiMqPxkpump",
@@ -2483,7 +2935,7 @@
     "alerted_at": 1784994781,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GeuYRaZ4WNYq1SaNEn24BW6yLc3pzgRzH5jxNnybpump",
@@ -2491,7 +2943,7 @@
     "alerted_at": 1784990013,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8Mb3yGbjf9sC5CeYGtjgkgraG3CLErSJuSp1R98DfvfA",
@@ -2507,7 +2959,7 @@
     "alerted_at": 1784984079,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "gApbTLVBtkSnEELgqWbdVBxT4iZGyWSfCKVY21NBeH2",
@@ -2515,7 +2967,7 @@
     "alerted_at": 1784966723,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GtGHVNSy1F76CBmrJ4xcnWSqfmk4bW1aY4QTHot6pump",
@@ -2545,7 +2997,7 @@
     "alerted_at": 1784964060,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AhesLQc9FMX67NN1QQ2oFYSmMBhokCxhvqPhsQn9pump",
@@ -2553,7 +3005,7 @@
     "alerted_at": 1784962807,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2isZeyJP5GoidMM5WxzJzSoNvSjhv5XrNe7vZUjopump",
@@ -2561,7 +3013,7 @@
     "alerted_at": 1784962139,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EEvpAbMGX5kProBFLLqrCWyLQMAQQsVjKtRq6PTdpump",
@@ -2580,7 +3032,7 @@
     "alerted_at": 1784961363,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7fiA9BQ1b4hbDBfqZF2FLwVN9fLFt4RTmQim96eX9mSR",
@@ -2599,7 +3051,7 @@
     "alerted_at": 1784960703,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EjAjSPQu1Ru8BTJnpmoB7P8dxRZQS2g8jYkpwJueyfPX",
@@ -2607,7 +3059,7 @@
     "alerted_at": 1784959751,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CyxAyuuDxD2JsvKps7ZsDbz2nRYxVfZU9BrFvXoPX62v",
@@ -2615,7 +3067,7 @@
     "alerted_at": 1784959272,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ADjnv2XkLA8m1f2x2sC8jgt7et3fjH16By3y8j234s7j",
@@ -2623,7 +3075,7 @@
     "alerted_at": 1784958293,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DmDRkVJLzrAc1innjJ2LfZMw4XYJJPCMqmVtW4gFpump",
@@ -2631,7 +3083,7 @@
     "alerted_at": 1784956561,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "KGuUrbDdKmAFQMAPciWFKW8FXXvpzZJfvFdUZsBpump",
@@ -2647,7 +3099,7 @@
     "alerted_at": 1784954482,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GzenT1R4oQu3GepKCPacVD45QafNpwUq9RvZ4o4jAMfo",
@@ -2666,7 +3118,7 @@
     "alerted_at": 1784947963,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DrDVDq1nqc9paBYweVd85WQXiQfyNpYLoYkY1BxVpump",
@@ -2682,7 +3134,7 @@
     "alerted_at": 1784947585,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8mfquPAAH61HL8QNoXHWCDTDeSg31qgcnULNXs9gpump",
@@ -2690,7 +3142,7 @@
     "alerted_at": 1784946112,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GskSiqpNFYwTuLi48Rt3vsLneSH5cv8Bb2AWqfwrpump",
@@ -2698,7 +3150,7 @@
     "alerted_at": 1784943936,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CbppmTnzfcGFYAt8NW8S4rJocdnQT2pLkFaYqeQYKNAd",
@@ -2717,7 +3169,7 @@
     "alerted_at": 1784938113,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2bA3aFEK4MKAyqPx8BALP5odzyVD6NqHFzJi5NdGpump",
@@ -2725,7 +3177,7 @@
     "alerted_at": 1784937664,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "24j3BZcbgQb7TeLe8KHLHCoKE8XPz5UX7QfMgPBDpump",
@@ -2733,7 +3185,7 @@
     "alerted_at": 1784936943,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7i1o7Sd7t6zsjz8wAWX5wzs1xoWuhAEPcCjosT3ipump",
@@ -2741,7 +3193,7 @@
     "alerted_at": 1784933891,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "E9eDnSKeMGNKtqc5fdSF8snJnCqth4mZ2MX4QtDN1U6z",
@@ -2749,7 +3201,7 @@
     "alerted_at": 1784933241,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FR1CWBTL5XYkmSxCMc3DnbRrZVSUo49FgxfXQU8Apump",
@@ -2757,7 +3209,7 @@
     "alerted_at": 1784932154,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "B5GQCdhDekBQNq9koevYmZN8BBQfMvhy3At7pAXFz2gk",
@@ -2765,7 +3217,7 @@
     "alerted_at": 1784919264,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3ZUzbC4ZSxH1AHgpbdTFgwvn77HWjgxgXEmc6WpDjRw8",
@@ -2773,7 +3225,7 @@
     "alerted_at": 1784918008,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EBQoHe2dYKH5HzFLCTzcki6rNZ5Hm4RMJy5xjkEApump",
@@ -2781,7 +3233,7 @@
     "alerted_at": 1784917275,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4mTgKHZx3LqpwgzWJpMsYySofAzEBDUofFw4uEqbpump",
@@ -2800,7 +3252,7 @@
     "alerted_at": 1784914601,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "14LFPCn3C47LCXGVgZkuFNvRjr9xFPZ77ka7RJh8pump",
@@ -2808,7 +3260,7 @@
     "alerted_at": 1784912630,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "12RzRQTVrrvYWkoxmwzXvhRDYWK5VWoBw91QCKR8pump",
@@ -2816,7 +3268,7 @@
     "alerted_at": 1784911524,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "nwJzNCZq7258ZgUhfrHKBc4Hyip2KUmYqPHvaf3pump",
@@ -2824,7 +3276,7 @@
     "alerted_at": 1784908918,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8KdocAnLnH1kzz6wwJdnwiC3SSEtmxcxPzJvePshA1Kq",
@@ -2843,7 +3295,7 @@
     "alerted_at": 1784904633,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GJxxXaQWzjNrM2YWLro5R22uxz3GoGhsGDtme39Epump",
@@ -2851,7 +3303,7 @@
     "alerted_at": 1784902196,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "F1ohPuk8H5NPvXXb189aYo1J5F5DMep6FWNJeQgGpxf1",
@@ -2859,7 +3311,7 @@
     "alerted_at": 1784901860,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BrfKJB8BM7b2Uvf56M9Gn1PMMPuS1wBnQyxoz5xFkx2C",
@@ -2867,7 +3319,7 @@
     "alerted_at": 1784901472,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "WFJCAxkvNUx7xvLQTXMp99djGzVf3eKAGeq6nifp3Pr",
@@ -2875,7 +3327,7 @@
     "alerted_at": 1784899013,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Ezw8m8vr1urYsdDAiorYvbHyy4TYQV86xJhUHpUXpump",
@@ -2883,7 +3335,7 @@
     "alerted_at": 1784898481,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3gu1wGegR62rD474qk212rHUpRBacEMfZbp2fVXgpump",
@@ -2891,7 +3343,7 @@
     "alerted_at": 1784897040,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FE2zp28SeQjpo56crKzAJErm1a4TJdqWTVpeTB3wpump",
@@ -2932,7 +3384,7 @@
     "alerted_at": 1784895279,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BiGtoizTVCiQUqPvsa9HaS1N9xzi9TDme5XMWjFupump",
@@ -2940,7 +3392,7 @@
     "alerted_at": 1784894690,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3XgHWuJtDuAkm4j7LhHLbFe7brPughcVmZ4so44fpump",
@@ -2948,7 +3400,7 @@
     "alerted_at": 1784894202,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3D3BUFAefetWqFsEfgxBqPih6KmeoVTMd347LpRNGPpm",
@@ -2956,7 +3408,7 @@
     "alerted_at": 1784893787,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BsSD5wGdkRFan98gb4WT3EkFixw4jP6PWjVUTFSLpump",
@@ -2972,7 +3424,7 @@
     "alerted_at": 1784891589,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GYD8LiVQk8tzGfti6BGKAqwsmpHn7LNFgCULUW99pump",
@@ -2980,7 +3432,7 @@
     "alerted_at": 1784886217,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CweUGYkVheTDfwemdRnaHAred781Ww9mXsgBNfTKpump",
@@ -2988,7 +3440,7 @@
     "alerted_at": 1784875668,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7bKKwkK4cVs2DsmjZYZCHSA4Bn24eGacfAhVUYTqpump",
@@ -2996,7 +3448,7 @@
     "alerted_at": 1784868514,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3pvAxQ2MbDPB6a17VFwPwERDedy8qK3KjrnJdFD8pump",
@@ -3015,7 +3467,7 @@
     "alerted_at": 1784868199,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6b5fh3XiaycToHsHEkz2KS6kEPn9JfD5k4TWauZzGzjF",
@@ -3023,7 +3475,7 @@
     "alerted_at": 1784868017,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6dDVqjrJQypvJDiVsrH28MYod7LWaeegN7yMnP6Hpump",
@@ -3031,7 +3483,7 @@
     "alerted_at": 1784868006,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DPDT46exhDRWqQ5v3e4sTCA1B8HVkqNuUToiDXVvpump",
@@ -3039,7 +3491,7 @@
     "alerted_at": 1784867592,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DU8iBKnJ1U5C754Gw3c5vpTbschGkFAnCtTGrzLDpump",
@@ -3047,7 +3499,7 @@
     "alerted_at": 1784867592,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "67ARQ2SP9afw66HmmCQXXyPscwNP7Vu8FGSaHYABpump",
@@ -3066,7 +3518,7 @@
     "alerted_at": 1784867219,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5KdM72GCe2TqcczLs1BdKx4445tXrRBv9oa8s8T6pump",
@@ -3074,7 +3526,7 @@
     "alerted_at": 1784867001,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "67oxcpNtTCBqtjJ1ZqVp2NsRxGx1FVvw9cLbx3mo2yam",
@@ -3082,7 +3534,7 @@
     "alerted_at": 1784866899,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9GDxca48pCgAVqNtLnzXMf6MShA612pN6PKDCBn5YKaR",
@@ -3090,7 +3542,7 @@
     "alerted_at": 1784866838,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G9U58hmvXmW8PftGSbqRDn5pfEZDLvJpaGnvrk5epump",
@@ -3098,7 +3550,7 @@
     "alerted_at": 1784866384,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8prAsXSJKYjU84r6gVFSpf1dC2UCwkVMHBmJtMz8pump",
@@ -3106,7 +3558,7 @@
     "alerted_at": 1784866289,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8nLTxS5CRi5WvmTWqxTJrFWw77ZdZZutVB7Mprvzpump",
@@ -3114,7 +3566,7 @@
     "alerted_at": 1784866003,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4XCREFPYc9btC3ZR9ejvjmfjurVdvYJLoT78GTu6WP5c",
@@ -3122,7 +3574,7 @@
     "alerted_at": 1784865636,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3oaQMUVZMiknkc3p1MWkYX1WP7QPXG7aZohZLjBWpump",
@@ -3141,7 +3593,7 @@
     "alerted_at": 1784865188,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "A2BvZiywpWQkPZTxJbyqnd7YPRoXmRJzu8ibs2sDpump",
@@ -3149,7 +3601,7 @@
     "alerted_at": 1784864672,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J5B6mZFwQ1iCxydMm62HcEwVHgp2qUteqEuFqYAmAeNS",
@@ -3157,7 +3609,7 @@
     "alerted_at": 1784864540,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CqXWBjrhZFFQzwvYaAMQHSUfhYdnrVCSgFC4FfVXpump",
@@ -3165,7 +3617,7 @@
     "alerted_at": 1784864349,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HEZ2SKcsNL6aCzoAP8fkeKyo121aGfQWktyrQzGbedev",
@@ -3184,7 +3636,7 @@
     "alerted_at": 1784863940,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "zoGGqnXY67pD9pzY6qCd9m3xNbFESU5jsWg4g1Mpump",
@@ -3192,7 +3644,7 @@
     "alerted_at": 1784863600,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G3ZpgJq4E2f4eY1sgYKFkyPwBuwBHW39fp37Dkynpump",
@@ -3200,7 +3652,7 @@
     "alerted_at": 1784863577,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7sUaiKgLVHzMT7FVfCic46SsRDzUYwSJ4HLL85D7pump",
@@ -3208,7 +3660,7 @@
     "alerted_at": 1784862596,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4zU9952We9nq7yv4eRe56EtEM2t4piV1T99K8smypump",
@@ -3216,7 +3668,7 @@
     "alerted_at": 1784861646,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "KtQNJQDHcbT2a2DTBLyAdGYnKQNrrgvF7jUnoDRpump",
@@ -3224,7 +3676,7 @@
     "alerted_at": 1784861270,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2znuQJXrknqk6Q9J7m7rii9yGqss7VSwCXBRpfVEpump",
@@ -3232,7 +3684,7 @@
     "alerted_at": 1784861232,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DdfQvEGv4RZGFKT5cnPLNZ6Qbc73F65jqo5iyrSFeUNf",
@@ -3240,7 +3692,7 @@
     "alerted_at": 1784860903,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2sTe1oFLviQtGX9JeeytgkHwHSKnLVfWF4vk9up3pump",
@@ -3248,7 +3700,7 @@
     "alerted_at": 1784860868,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4D1xd3sGBn7rPJdEhYAgVJPMLD22RsQ87KUXKGwHeNm9",
@@ -3256,7 +3708,7 @@
     "alerted_at": 1784859951,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CZTZHRPgabRxgeRxPJNpS8ykVxiZTVgs6ieRfmATpump",
@@ -3264,7 +3716,7 @@
     "alerted_at": 1784859562,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BgQigNoDPWBiGiq6pLtTdBdR2Q8LcQaz1z56zv3vpump",
@@ -3272,7 +3724,7 @@
     "alerted_at": 1784859482,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EVAoPcjaJHRAJxUg4dXazYpEfNNqS36Jzchak5ozpump",
@@ -3280,7 +3732,7 @@
     "alerted_at": 1784859041,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ATp6KPJBkDkdSt78xP8S1F6NExfeM6TSzxjssV1Mpump",
@@ -3288,7 +3740,7 @@
     "alerted_at": 1784858638,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "B3KsgtpcEU1GD9WfJhpqdjZS1uDfWyEHTB2yNPHLpump",
@@ -3296,7 +3748,7 @@
     "alerted_at": 1784857778,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HCuz1PRfcrMrfYbTd15eisspA2e59Mnyt7ujRaRgpump",
@@ -3304,7 +3756,7 @@
     "alerted_at": 1784857004,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3vpqTmSyuMiCFwAJ2xjuARr3troE1ttqAcRJD3Knpump",
@@ -3334,7 +3786,7 @@
     "alerted_at": 1784855716,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HBf6c1U38Fbc5LGDBwWeK4xSXc2hTo4SVYXvzp51pump",
@@ -3342,7 +3794,7 @@
     "alerted_at": 1784855274,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ENixgyFuWRZFq2U5pNWBB6GoQxFor6AWzFzVYq34J59t",
@@ -3350,7 +3802,7 @@
     "alerted_at": 1784854906,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9JhyuX24MSPowAdHgVHoYSeaZ27CXoBc6fgWkbnhpump",
@@ -3358,7 +3810,7 @@
     "alerted_at": 1784854905,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "B7HMVp2Z4E1mQafHGF3wCFMVGnCwtSnbaijD9uaRpump",
@@ -3366,7 +3818,7 @@
     "alerted_at": 1784854513,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4mLM3sQ1u6VrNgCGujQrXRH8SkSG9YCBzb63TaR8pump",
@@ -3374,7 +3826,7 @@
     "alerted_at": 1784853875,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8WHTHRqYCovGKCWPgw7udjUFX5x7ErzL2h9YmyTHpump",
@@ -3393,7 +3845,7 @@
     "alerted_at": 1784853783,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9ccBmWMrnjcwuXTbCU3Jd2rGh6B98L59zMkAnYyspump",
@@ -3401,7 +3853,7 @@
     "alerted_at": 1784853380,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3KKGBB38G6iqzLhySuFzpZW1V2TkooNod7uJHtE8DacH",
@@ -3409,7 +3861,7 @@
     "alerted_at": 1784853350,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ETdhuyb8LR5SKReTJeC1uZM2z31Whdzv93LPFz7kM491",
@@ -3428,7 +3880,7 @@
     "alerted_at": 1784852820,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FakLDPzfLDaPZ5zNTsc7aruFRrRnDwP9BVoGRSXwpump",
@@ -3436,7 +3888,7 @@
     "alerted_at": 1784852692,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J3UvrPBVxdeZDHbeAD3ftpz2WNS5LEd8hrRScimVpump",
@@ -3455,7 +3907,7 @@
     "alerted_at": 1784851878,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GxvHFACPgyREGjnu4ZT4YXhcUMr8Mzfro2YKvyFNpump",
@@ -3463,7 +3915,7 @@
     "alerted_at": 1784851526,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6uDxWeeiK99AsbAkiSFgVNZE4Z4w8gywkcJ1vvSvpump",
@@ -3471,7 +3923,7 @@
     "alerted_at": 1784851113,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4VGwXiD8HcmHrpLkPiTEYYgoJ5WGJmi8a7CXtnh7pump",
@@ -3479,7 +3931,7 @@
     "alerted_at": 1784850840,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BwKN9dwvSd3r1mxRph3n87aWAr3ntQfkTTS9G2zXpump",
@@ -3487,7 +3939,7 @@
     "alerted_at": 1784850747,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4DSmQNGN5UxrWtyL8vjoNngXGvD26MujeDXJDxiupump",
@@ -3506,7 +3958,7 @@
     "alerted_at": 1784850422,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "52qF4XmhYgqTLPjucgFNjyBwVKPC5Y7EwB9Hyvxkpump",
@@ -3525,7 +3977,7 @@
     "alerted_at": 1784849653,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AzxgCCUK1e9nAUH8wvWnuxkrp3NG2VoN5JgHPezGuG81",
@@ -3533,7 +3985,7 @@
     "alerted_at": 1784849315,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "WC3wpKx6rb3iBDWnK6TacZpGEDjbJWcNQvAFzmXpump",
@@ -3552,7 +4004,7 @@
     "alerted_at": 1784848704,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "xpWmjCEvuNcxzT5LVNViqRi5SyGwn6ygqAAXAHYhhGZ",
@@ -3571,7 +4023,7 @@
     "alerted_at": 1784848073,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5Hwam6qYMuoPqGLndK2LBjvp5kPMUT2BwDyGZ6K3pump",
@@ -3601,7 +4053,7 @@
     "alerted_at": 1784846856,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GhDUdKhBuquZViDShfZhUQyzkyoV62skrUBTKQnepump",
@@ -3609,7 +4061,7 @@
     "alerted_at": 1784846220,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HEcphje17ESq7ymtFFZLiKqdrmL69UU2Tuf7iCGLUiZx",
@@ -3628,7 +4080,7 @@
     "alerted_at": 1784846009,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8FKQSogUYKQnBiziensGydA59Xsh7XXZo1gd23gapump",
@@ -3647,7 +4099,7 @@
     "alerted_at": 1784844933,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BDVNtoetLeQm9NmewnTRwPwz7Q3JJ7tUCWPiBw61pump",
@@ -3655,7 +4107,7 @@
     "alerted_at": 1784843895,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8iWCygdM3TE84fU877CgcCA9vEy9CLwMdKVWxKxRpump",
@@ -3663,7 +4115,7 @@
     "alerted_at": 1784843413,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2MZQeeEaFdBivBYRTqxgSqdnMAi2957XDGVei1Zwpump",
@@ -3671,7 +4123,7 @@
     "alerted_at": 1784843412,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5umLPHmSbPCUk2ur5MBzUsiW6tVqz7ipX6MfrxhDpump",
@@ -3679,7 +4131,7 @@
     "alerted_at": 1784842310,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AVuU5FZriQjWcmqnWVsuDbkrJKXVDNMidS2xhCLS4vdC",
@@ -3687,7 +4139,7 @@
     "alerted_at": 1784841734,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AUgzWSeWenrDHLGBeXcz3VW6mG2fjffzj71Bj6TZpump",
@@ -3695,7 +4147,7 @@
     "alerted_at": 1784841367,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BUrq2ZV9uUu2Huc38eb1s8RMMffNGQQ7nqfp6XEPpump",
@@ -3703,7 +4155,7 @@
     "alerted_at": 1784841123,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5QcPzX8hteMmuyFiHyitPg7s8MPda4hpZVueAK1jWWV3",
@@ -3711,7 +4163,7 @@
     "alerted_at": 1784840583,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ATWPyAYzMgSrRM8HByGzG3uyxLNJkQhwWNrD7hQLpump",
@@ -3719,7 +4171,7 @@
     "alerted_at": 1784840513,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GHkNpPgPtmT9VNDAUAfk6bXbm9nEf5w4qp9vnowXpump",
@@ -3727,7 +4179,7 @@
     "alerted_at": 1784840174,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DrHFhrzNKbjrETne1Q4NvDAxP4yTt1gMZUF646n3pump",
@@ -3735,7 +4187,7 @@
     "alerted_at": 1784839135,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CpW6PAubY6TJUYS4L9GyLkbGQLVowJe5LAo5zSwxpump",
@@ -3765,7 +4217,7 @@
     "alerted_at": 1784837624,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4VnPGpTUpVXizJqqJnTTAyArh3waMdYGEzr2wMfSpump",
@@ -3773,7 +4225,7 @@
     "alerted_at": 1784836991,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GBTVQ1PQQho11byyRxNogmAvJqVhRsQ9q621fZrypump",
@@ -3781,7 +4233,7 @@
     "alerted_at": 1784836971,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DLZn8E8LGK8oEueg1vPfguVd4F3Z2cx29T4FnzvL7ett",
@@ -3789,7 +4241,7 @@
     "alerted_at": 1784836617,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Ey5CgBJs9kjJEUcNyNV9GVaemGwcczfGRFeuBjHRpump",
@@ -3808,7 +4260,7 @@
     "alerted_at": 1784835750,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CDzQiNmcSZZQ66joD72EUJoKQVuRdvi7pmHBhyvupump",
@@ -3827,7 +4279,7 @@
     "alerted_at": 1784835248,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "82X2rne2GZpUv2TXAS6eRxtNr2fR7Jayre36AN4bpump",
@@ -3835,7 +4287,7 @@
     "alerted_at": 1784834818,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Ffd2wQgaA5vvSRsuEJ4BfDL4WgzobGHCbR1KCefTpump",
@@ -3843,7 +4295,7 @@
     "alerted_at": 1784834362,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7vy6RFpUVshyso7QK31k6unLZc8fSyuc7MVf1C63pump",
@@ -3851,7 +4303,7 @@
     "alerted_at": 1784833958,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9uy4znGra9yFkZXHTPQdYaStoQEtYFCQ68djYnCQpump",
@@ -3859,7 +4311,7 @@
     "alerted_at": 1784833590,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8ASL9ZAjq21zZjxnr5cGh6MByroTaZoKGx9xofvvpump",
@@ -3867,7 +4319,7 @@
     "alerted_at": 1784832852,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EMzxNcfd2FSwepuN34Tr4c4BJYywPapayZZaiAjipump",
@@ -3875,7 +4327,7 @@
     "alerted_at": 1784832357,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CWn7aa3nmD41A1vZTPp8Rfm5EUpKATAmi1NvoFUspump",
@@ -3883,7 +4335,7 @@
     "alerted_at": 1784832298,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4KaRha8hgzmf3YKAbZxbjzCduxecjFWVLxkpoZdPpump",
@@ -3891,7 +4343,7 @@
     "alerted_at": 1784831929,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BEGpHp22MKhsxrXLWuZqsnvpqg3tkPbM2rjYgVSWpump",
@@ -3899,7 +4351,7 @@
     "alerted_at": 1784831356,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CTj1jLjdMnmuepqjynXfjXqcTRrFHbPicaEFvp31pump",
@@ -3907,7 +4359,7 @@
     "alerted_at": 1784830374,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "525Va5rBn5UnVR8XWLkUbWpsJiVnPpaydKJny8Qgpump",
@@ -3915,7 +4367,7 @@
     "alerted_at": 1784829923,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DJEiCxPgrSVNtviqRZ9Gb6dzJNyRGjLW9c2TGtmaGF8",
@@ -3923,7 +4375,7 @@
     "alerted_at": 1784828812,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HRecH5UDLidN6biX4B4mM9Vb71a3iL6ikgXRB3Jqpump",
@@ -3931,7 +4383,7 @@
     "alerted_at": 1784828747,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BL2gErK73MnAhyowB3av47qvfScaMmK6KtbJq1Pwpump",
@@ -3939,7 +4391,7 @@
     "alerted_at": 1784828414,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GRhVU4ruEauoirtWGdidNEEPPAQVuMcN9ocmo1mdpump",
@@ -3947,7 +4399,7 @@
     "alerted_at": 1784827556,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GpPc6m3B7HX7F3uVUEScS1jbcwQgXp8FdY2JRG8MBM4H",
@@ -3955,7 +4407,7 @@
     "alerted_at": 1784827421,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "hSsvwd2L12HQYWGhFrP7Ai34cXwoTL5JNq9ixR9pump",
@@ -3963,7 +4415,7 @@
     "alerted_at": 1784827402,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HGdqBp19e6g9DDtf7fUE9jSymKJ4UDfs41g5gk8pump",
@@ -3971,7 +4423,7 @@
     "alerted_at": 1784827113,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8uN4EzVRG5nYswRtaFSqESzS2DQLZUwQBgk9k29opump",
@@ -3990,7 +4442,7 @@
     "alerted_at": 1784826598,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "VrXAHGYM5t5ZSPZCKtMCjhb6J8EHGHPqBH7D3iNpump",
@@ -3998,7 +4450,7 @@
     "alerted_at": 1784825522,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "D8UEwFSHU29pgM5eft4otuuJVzdSqUoXUmMwEzXppump",
@@ -4006,7 +4458,7 @@
     "alerted_at": 1784825251,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EQThZJLU3vXaYPNLx9MxXgK5X81JZ3QtF8ALoidUpump",
@@ -4025,7 +4477,7 @@
     "alerted_at": 1784824597,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7RauoXs5ycyCGzHAohQwN6J58dMQsU1NnaUHjAWJpump",
@@ -4033,7 +4485,7 @@
     "alerted_at": 1784824423,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4j76N5Pwx3AEzKUxnV916jpDfLpwr5xKQgLYRv1bpump",
@@ -4041,7 +4493,7 @@
     "alerted_at": 1784824145,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CVt7iCTzCaL8B17Er4q8UdzJ6Lmujn8KbktTheyzWPU3",
@@ -4049,7 +4501,7 @@
     "alerted_at": 1784823688,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "RJNfpNf89Q27r4ZvNPmPWX4bH37knwjwcnP7bNRpump",
@@ -4057,7 +4509,7 @@
     "alerted_at": 1784823662,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "JPYrWddrM4ZSM4KTcvrun1U2mbMTdchnEGh5wHVpump",
@@ -4065,7 +4517,7 @@
     "alerted_at": 1784823598,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "F2bqzCLPzeFvrDPJLZwtw3aH8Wpgpcqu2p5u5sRCCP2p",
@@ -4073,7 +4525,7 @@
     "alerted_at": 1784823240,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AFP1TLN313sc24VViRKnjvUWp7HqCSFKi5HZi3Tepump",
@@ -4081,7 +4533,7 @@
     "alerted_at": 1784823211,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "H1jDZFRPNGxsXv8sn2XKNUMX42bfqEUcGx1WhFB9pump",
@@ -4100,7 +4552,7 @@
     "alerted_at": 1784822780,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "38FgwHTMHju9UfxmzbAvqrjPz7ZhoBDZ5nYnn4SCpump",
@@ -4108,7 +4560,7 @@
     "alerted_at": 1784822742,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AMAKVpKGPBsHATFVnNTcj7t25zbKD56u49Dav3qupump",
@@ -4116,7 +4568,7 @@
     "alerted_at": 1784822336,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BankaFgX4C2zWMhpAziyRcdhsEbdQNGzLqzTySywYuVV",
@@ -4124,7 +4576,7 @@
     "alerted_at": 1784821772,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5CArVUs1eJKYALgWXMXSJuPiXApsf1XpXqR4m7w6e9Lj",
@@ -4132,7 +4584,7 @@
     "alerted_at": 1784821478,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GGqdnm5FVBZX6W6WehpCmSGEGC41ysq4rASQa5rVnhwL",
@@ -4140,7 +4592,7 @@
     "alerted_at": 1784820765,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "44xWuKzTS1Mr2c5uNN7buJa3jJ9RPYPkvEUpsSAV1o1z",
@@ -4148,7 +4600,7 @@
     "alerted_at": 1784819771,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3Yhho7QTQnS1dHgEBpoxC8kpbYGH6ebAycGmwK1dYgTr",
@@ -4156,7 +4608,7 @@
     "alerted_at": 1784819675,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BswuydWZ97V5zYTS6AUn8x5eqViZryrqEjXyJK2vpump",
@@ -4164,7 +4616,7 @@
     "alerted_at": 1784819485,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "H9RqBqTRGFjYKe2Pgxr1z8qKTo94oaeVnPVxaQUjpump",
@@ -4172,7 +4624,7 @@
     "alerted_at": 1784819313,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Bff3MyaX2w1etoCWpVXSSPnsHpVorYko1miRy4S9r8tY",
@@ -4191,7 +4643,7 @@
     "alerted_at": 1784818947,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3cQmPTKT41A3FMCKv6SKgKwUQd9YZPXhLvgKdk7upump",
@@ -4199,7 +4651,7 @@
     "alerted_at": 1784818749,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BR2PLVkK5bBN8q3hyJjAZQeF9nyn6FgSEv2d4nG2pump",
@@ -4207,7 +4659,7 @@
     "alerted_at": 1784818621,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8BQ5VQAEiGY43YPXhgVaRacy7WGT2VEJuNN94uRzwXu6",
@@ -4215,7 +4667,7 @@
     "alerted_at": 1784817993,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HfR1NUL4PhyuqLZcFzzrsrhUhzwHeQzyiW3CDqhDpump",
@@ -4234,7 +4686,7 @@
     "alerted_at": 1784817521,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AsovRmMdEdQrfdm9Qrt45ETQYevocdNL7WCBt6Dtpump",
@@ -4253,7 +4705,7 @@
     "alerted_at": 1784816594,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3u56ixe8CMKaXpwCahJdcpJgXmHJj6dSU5Bp5LuApump",
@@ -4261,7 +4713,7 @@
     "alerted_at": 1784815758,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2uiR1iRerF5bTuh2WvHcB4FftcZ6VDaFBReETtpypump",
@@ -4269,7 +4721,7 @@
     "alerted_at": 1784815205,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3Csddx1r6BNCx22HMAKoBTKeHcyco2CYnSZmvW53nDvu",
@@ -4277,7 +4729,7 @@
     "alerted_at": 1784814639,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EwRm4mj9cWVLSP4mSWgZ5oGnGvErf72oboGYcCRTL3xc",
@@ -4285,7 +4737,7 @@
     "alerted_at": 1784814338,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5jr2ea6NVCr6n7PUocGXcT7sCYcvE1qr43uVm7GmQK79",
@@ -4304,7 +4756,7 @@
     "alerted_at": 1784811956,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8jqkpZ3photiT5cNbNQ2X7mEikZZTCNWSkA161Hipump",
@@ -4312,7 +4764,7 @@
     "alerted_at": 1784811907,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7rFeRShYoDqD1fQKomADp1YdCGvyQrMYJUT9Fer1pump",
@@ -4342,7 +4794,7 @@
     "alerted_at": 1784810726,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8kqoWoZsWnCxGL6ZGCfwemgAeLNgizwkZZgQ5UBupump",
@@ -4383,7 +4835,7 @@
     "alerted_at": 1784809175,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CFoA95xSS6afjNb4P685Pzxam8554rg59vBwDHq2pump",
@@ -4391,7 +4843,7 @@
     "alerted_at": 1784809132,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8L3aUk3HMsGzaxi3ZsNLMrgxG5LxZFa1Exsq3PGypump",
@@ -4410,7 +4862,7 @@
     "alerted_at": 1784807862,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GUfLPvERpMJBDg2tPrwTXRPwV1ax1jdFZdF69mJupump",
@@ -4437,7 +4889,7 @@
     "alerted_at": 1784781912,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CAycxDoko9NfYA2WoJvmoH4TKRDSipBXckFx3R5Epump",
@@ -4445,7 +4897,7 @@
     "alerted_at": 1784781426,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ESzbapUbknJQN5C7b5tAxMHBcyFQ1zU1Z7hBdc2fpump",
@@ -4453,7 +4905,7 @@
     "alerted_at": 1784781264,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4PPHo4WQ9D5HrdWmQMJcCXK1HbwbWa578NCtUN2xEja1",
@@ -4461,7 +4913,7 @@
     "alerted_at": 1784781236,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7yN1jV8qqHRXZCK9sPiSiDkyhUC359j3poSQqkzepump",
@@ -4469,7 +4921,7 @@
     "alerted_at": 1784778153,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FsnT2jBDoyGTg61X6pQDB1w3qNvy2rMPfpsWda5apump",
@@ -4501,7 +4953,7 @@
     "alerted_at": 1784772869,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8UvDwzd7g6UDLjTu5qyRBVfUn1KuwQC9VxDBnUyqmvgB",
@@ -4509,7 +4961,7 @@
     "alerted_at": 1784767756,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "A4KJumXvMMvig58tpa8JJ1iYVg5hhQXrK49LGzafpump",
@@ -4517,7 +4969,7 @@
     "alerted_at": 1784765812,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "65ChuoKXA24RsbE3vuR4dWdKYmtovNr6mGrvt6E2pump",
@@ -4525,7 +4977,7 @@
     "alerted_at": 1784764621,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7ee3WukcXEheMN8qeQ4Dk1nCgNa8ZagGpWdwJg4vpump",
@@ -4533,7 +4985,7 @@
     "alerted_at": 1784764395,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Eyj4bckrrAtWXFCfyP62kPBDEcH7eg9zyjvbaMhypump",
@@ -4541,7 +4993,7 @@
     "alerted_at": 1784764098,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CP4jKTNuER6zLtBpzgaTu1qGbja4pCCYyFouEdyapump",
@@ -4549,7 +5001,7 @@
     "alerted_at": 1784764076,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8Way4WbYbqiw8ARA9tb3suzWTN6GucpNHQyzTTRvpump",
@@ -4557,7 +5009,7 @@
     "alerted_at": 1784763914,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G67jXwYxJ6jStj1Sy6racaesx5NT1tzNbA9x3Wa9riNq",
@@ -4565,7 +5017,7 @@
     "alerted_at": 1784762509,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Dei1TLRNYquBgxZ1pGFesi78BhCdLyqR6Dto9vDWpump",
@@ -4573,7 +5025,7 @@
     "alerted_at": 1784762509,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9fN7Ni4Vm35pX4hKcWXc8S3AreETBQx1VCwXGSAgpump",
@@ -4592,7 +5044,7 @@
     "alerted_at": 1784761574,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "gvNdFfXuHvMUWyVYgpL9nPmiaxbTiLgK3YvzEpFpump",
@@ -4600,7 +5052,7 @@
     "alerted_at": 1784761459,
     "minute_offset": 5,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FJR3eLumf5ZfoUqY945zDi79VQzsc3ev9hByzhwmpump",
@@ -4630,7 +5082,7 @@
     "alerted_at": 1784761280,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4Rp6AGkMZaNieJ9EuvXwZKRpo8gW6oE5GAy17ErQpump",
@@ -4638,7 +5090,7 @@
     "alerted_at": 1784760873,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8gb47yBycW3WLmGcTwqYdPf9yNZNMXBMRdnAwXsEAjnm",
@@ -4646,7 +5098,7 @@
     "alerted_at": 1784760827,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7AdDpfHt2qqM3Sd7L2HeFbCPobEKUo8ZG7m2dbkEpump",
@@ -4654,7 +5106,7 @@
     "alerted_at": 1784760785,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "75JTGJnCcHqYbz6gYvPW5JhqNaRJjVRVUdYMLDcCpump",
@@ -4662,7 +5114,7 @@
     "alerted_at": 1784760728,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9LyaTCETHmFPZTTMS38KvpeSW8ijyeJ8n7HK8EG1pump",
@@ -4670,7 +5122,7 @@
     "alerted_at": 1784760425,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3m6bnss3dmdHhpnZ2jDmXE1ad91quSYw5JuStyBypump",
@@ -4678,7 +5130,7 @@
     "alerted_at": 1784760412,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Au1RXuymQbkPQttKjhxbTiQQPq7zom9FGVsAoAkypump",
@@ -4686,7 +5138,7 @@
     "alerted_at": 1784760263,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8ojeyqowVTyusySBsrxyoStxDNcnLojvFUfmGr7Apump",
@@ -4694,7 +5146,7 @@
     "alerted_at": 1784760222,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GuBchn5R24eNCr85Muqk4yv2FgxwAqTwUiZ7hnspump",
@@ -4702,7 +5154,7 @@
     "alerted_at": 1784760036,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Dj7wyifQ6CinFqXCy3qi6KKYHw1FUHarfZkdStMwpump",
@@ -4710,7 +5162,7 @@
     "alerted_at": 1784760026,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FxaJhU2h442gEQ499M4EE9JzEc6MszJ3nryHD2Erpump",
@@ -4718,7 +5170,7 @@
     "alerted_at": 1784759987,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J9QSwpeCetWwucrnABxKKxXNAr4t11BCH67KE7gFpump",
@@ -4726,7 +5178,7 @@
     "alerted_at": 1784759820,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3wDzL4G2sW1Gne8zfQNy5YTrw8jZT8e3oGa7mmHfpump",
@@ -4745,7 +5197,7 @@
     "alerted_at": 1784758985,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "C56mVwtseqaFbbLMYfQUYeF2X6hwMyeg33aQjocppump",
@@ -4753,7 +5205,7 @@
     "alerted_at": 1784758976,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "C9fcqEA42FSYSKgBfkot8PKfKK6bT5r2UZaPEkhspump",
@@ -4761,7 +5213,7 @@
     "alerted_at": 1784758943,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EfUGS84Lr5VgHEkPAtbFBAomXTaFqpAbPrFso15Npump",
@@ -4769,7 +5221,7 @@
     "alerted_at": 1784758475,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J2ffjJ8PV9oGa9XdquZBrkbSjkaJmzGBYVqixejzpump",
@@ -4777,7 +5229,7 @@
     "alerted_at": 1784758417,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FWmTXDVzRpP5XpNqzEW82TEzHJPj1is1vbVuPZnbpump",
@@ -4785,7 +5237,7 @@
     "alerted_at": 1784758314,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "mxnh8rW84UMTwowXTTCbR277gW1DYbh6JEW58eypump",
@@ -4793,7 +5245,7 @@
     "alerted_at": 1784757990,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DS5HzR4MgFZr88GJk2NbFw6HnhgkrRarSTs7mWLapump",
@@ -4801,7 +5253,7 @@
     "alerted_at": 1784757969,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9LdNDNSbUTPUaYiYEUJLPrLwFN45j3cWbpDgsJTVpump",
@@ -4809,7 +5261,7 @@
     "alerted_at": 1784757515,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3Sk3F3Uq6pFPgXn8YPeydDqpcAtVYRbfHFawMuiepump",
@@ -4817,7 +5269,7 @@
     "alerted_at": 1784757512,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ED7PpgnzSnqMcsHGuUPEUTph55H5FYDR5FctYXD2pump",
@@ -4825,7 +5277,7 @@
     "alerted_at": 1784757504,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6GJbNxjo4wMA6H5KNvBrTsQfptbwFx1L99RHrzaLpump",
@@ -4833,7 +5285,7 @@
     "alerted_at": 1784757409,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BiZ3KjqLQZtcojb7vSH6K57PKrgnGpfV4GMSafZxpump",
@@ -4841,7 +5293,7 @@
     "alerted_at": 1784757401,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BPrAGMeiFsLimF4oYa13UHvNBkT15FLsr5fdwbdjpump",
@@ -4860,7 +5312,7 @@
     "alerted_at": 1784757135,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8v3gEBu6RaVMFLGoZUNUasTkYgCFEsSErro1xJTBpump",
@@ -4868,7 +5320,7 @@
     "alerted_at": 1784757124,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FTpy1vBBu3o1Q7hsHiNGqMqQqvgCELortKFK3XnQpump",
@@ -4876,7 +5328,7 @@
     "alerted_at": 1784756869,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BJde7DM2bdtHFi5cXjnseBuBFcoGp3kkAY62UufDa2tv",
@@ -4884,7 +5336,7 @@
     "alerted_at": 1784756813,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "D2e79HvuqwJrpwwCddpUTotmmUGYRvVyPpNjsmHjpump",
@@ -4903,7 +5355,7 @@
     "alerted_at": 1784756583,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HF2urRJuofwki58ghek6qvryQboEYRLZRqBux1Tspump",
@@ -4911,7 +5363,7 @@
     "alerted_at": 1784756457,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DsSXnXx8JWUoCQfRG5QTRv9ASAbHQ7JU6GTqSZ1Xpump",
@@ -4919,7 +5371,7 @@
     "alerted_at": 1784756206,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FMco8dSFf7KVbiMCZFqZ5iEexAcxLiAgZLt4xSMDpump",
@@ -4927,7 +5379,7 @@
     "alerted_at": 1784756157,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DGxmj341Gz7khS27FxC2FVJ9xNP8srLV5asces4zpump",
@@ -4935,7 +5387,7 @@
     "alerted_at": 1784756113,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Hz8vKVyayoisw9HaJUYsKFFEthkohQXQRkt1eUnzpump",
@@ -4943,7 +5395,7 @@
     "alerted_at": 1784755860,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GczCwtDG53KiryYAkY4EpEhFxgFZHHK79QVpsGQEpump",
@@ -4951,7 +5403,7 @@
     "alerted_at": 1784755807,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6Bra6q24AhPqsj6Mbgcxa1UBjvQGh1AYzKVzBS8Ypump",
@@ -4959,7 +5411,7 @@
     "alerted_at": 1784755806,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "F8UvWqo8fxh1k7jzRrxb1EkzxDKpou66fR7jcBvWpump",
@@ -4967,7 +5419,7 @@
     "alerted_at": 1784755757,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4CX87DCmWZLUTXdLmamX2HG3tTPP2kVdGpUvNvkRpump",
@@ -4975,7 +5427,7 @@
     "alerted_at": 1784755683,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "t39j8n9U22HHhtFHu4sp7mdJFPtdP67xtGMHCT6pump",
@@ -4983,7 +5435,7 @@
     "alerted_at": 1784755485,
     "minute_offset": 5,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4JvwpMSx9HTDRW8Ne1MuAHXXm8pwijdGV5KjjBpBpump",
@@ -4991,7 +5443,7 @@
     "alerted_at": 1784755224,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Cs5UraQ5VMS4C4eVVmY3cqcpsqFyPMAGbKVTBhckpump",
@@ -4999,7 +5451,7 @@
     "alerted_at": 1784755145,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9ALXVMdo98tmWThwZHQjJMsHW7YfF6aD8Kh4R51spump",
@@ -5007,7 +5459,7 @@
     "alerted_at": 1784754820,
     "minute_offset": 5,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CAsTsRbvSe1uJdy3Pc1FRKNWSUPUwdrM2MgtCGL5pump",
@@ -5015,7 +5467,7 @@
     "alerted_at": 1784754796,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CpsgG4pztZRz8kFmXy9yKMfrZyGjQJ64EEiJMAxqpump",
@@ -5023,7 +5475,7 @@
     "alerted_at": 1784754382,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EmaeNWqZhrWMqQ3WvVyQYLh1HRTpy8kkkvTUqU5Dpump",
@@ -5042,7 +5494,7 @@
     "alerted_at": 1784753648,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AoajDTTPrNLi654aXRfwwbECUwBGUUxZHZiY4Gbzpump",
@@ -5050,7 +5502,7 @@
     "alerted_at": 1784753516,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2jwBHiB5J9SggJ4MAQWRd36GM1tP2oTrHs5roFDipump",
@@ -5069,7 +5521,7 @@
     "alerted_at": 1784752272,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DJNxLMwaBoHTzXJQXNSzYoJKvs5i1Dcsmi4Ckdzrpump",
@@ -5077,7 +5529,7 @@
     "alerted_at": 1784751821,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FjgmhfWd61zzY1YWSV8cQxbRXpsrPxFQ7uWargyCoH6M",
@@ -5085,7 +5537,7 @@
     "alerted_at": 1784751579,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "H3JaX4jJ9vu5J93Zc7zrYHDpUnihspzTLiD99PDMpump",
@@ -5093,7 +5545,7 @@
     "alerted_at": 1784751479,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4Yq8LapwrBtoTc2AvRCFxq8P5tUg8DZ1Qew4rZz3pump",
@@ -5101,7 +5553,7 @@
     "alerted_at": 1784751363,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9ifCoihFF9ydfj9tPNucvLTiFQfmbw5cQtZzsXM1pump",
@@ -5109,7 +5561,7 @@
     "alerted_at": 1784751345,
     "minute_offset": 5,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6JvF7ucy2Ekw2wNSbYXQzwd4tMwfGtRVMgMDZ3b5pump",
@@ -5128,7 +5580,7 @@
     "alerted_at": 1784750729,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2tAgfWjT9aS43tFVKvxMtQmkFn5wciuzcaCEGyg6pump",
@@ -5136,7 +5588,7 @@
     "alerted_at": 1784750454,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GQ8VP1mnwAJ5oArSXJH1eWqyUGUeKz69nErooBr4pump",
@@ -5155,7 +5607,7 @@
     "alerted_at": 1784750046,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FwVesWb7fHqs2vzrUzftojmp1w3ct52CdLSXnewopump",
@@ -5163,7 +5615,7 @@
     "alerted_at": 1784749936,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G1n84WwnJiF2T5NZrJQtiiF6SzNRwit1squDEDb1V3N8",
@@ -5171,7 +5623,7 @@
     "alerted_at": 1784749398,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8jQbJ9uYS2YUdDtpYfAQPZ8Xx7aEp4hoEL4MqXZ1pump",
@@ -5179,7 +5631,7 @@
     "alerted_at": 1784749397,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4z7pNiN5CGTd9aUcmTZdHBG6pqzkfvgCfX56asM3Hi54",
@@ -5198,7 +5650,7 @@
     "alerted_at": 1784748497,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "H9m6NWJ1dP6xiyxHHjncEokYVEp6ZqrwwTBK6DcNV8Ct",
@@ -5206,7 +5658,7 @@
     "alerted_at": 1784747937,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7Uym7yXLvkEYxjaLEz3MdzbM8AnnkcV7f3ccAfrxj2C",
@@ -5225,7 +5677,7 @@
     "alerted_at": 1784747749,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EMBNk6ZtsGPzqHAebm4NGHneV3qy4cWCnDvJnXHppump",
@@ -5255,7 +5707,7 @@
     "alerted_at": 1784747436,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EoKDHWBcNqn1xz7N1n7qTiMGie4NGsDgyKERcZ247t3z",
@@ -5274,7 +5726,7 @@
     "alerted_at": 1784747129,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "rAVEZ8ttDZ7zv3venzFwSGWHM3qRfepMA5RyRK8pump",
@@ -5282,7 +5734,7 @@
     "alerted_at": 1784747112,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DCo2c63kT4YGJanK3UKmnXKye81CwCS8BCHkxQpxpump",
@@ -5290,7 +5742,7 @@
     "alerted_at": 1784747109,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5bZaQGBA7GXDy5bncLd2HG9SpEePdxzFZuLRYCJnfZer",
@@ -5298,7 +5750,7 @@
     "alerted_at": 1784747087,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3joQPX58EaLFMmhSKrRpy1Jmia57d5hdKrp3pbB4pump",
@@ -5306,7 +5758,7 @@
     "alerted_at": 1784747072,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CCgp7YjLtdrtTzjWqxTq4dgzPdc26tKnVWoP4azUpump",
@@ -5314,7 +5766,7 @@
     "alerted_at": 1784746566,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Ch89LLQzvdxuMtGJ4iJES8CwPumhAkDazB88auTgpump",
@@ -5322,7 +5774,7 @@
     "alerted_at": 1784746556,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9J1Ydm5SdHu6s3EfpfMExwFcquZwoEtHwjEjzuWdpump",
@@ -5330,7 +5782,7 @@
     "alerted_at": 1784746540,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Bz99ThKqrkbyZV74yTurmtXdRs1ynRJ7HBfZuhyZpump",
@@ -5338,7 +5790,7 @@
     "alerted_at": 1784746534,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9kJKkUHiJC9YXnB3p2AFJcBth4aAZXfKHiKpcU5Rpump",
@@ -5346,7 +5798,7 @@
     "alerted_at": 1784746230,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "43HERTyTaKYVrv4iFWg84y7GhfJFLAk8xPpzC776pump",
@@ -5354,7 +5806,7 @@
     "alerted_at": 1784744668,
     "minute_offset": 5,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DCnexfyaukgzz15eXgLpFMdqavmBJqSBR2HUE2Kbpump",
@@ -5362,7 +5814,7 @@
     "alerted_at": 1784744438,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "E8thnrPs8unJp5CiemPcrgTUBY2H5GS7GgR5vV1spump",
@@ -5370,7 +5822,7 @@
     "alerted_at": 1784744320,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2JDUBFrTVvMmnmq9UgpyHTfKtLMVC1zfNPX73VqHpump",
@@ -5378,7 +5830,7 @@
     "alerted_at": 1784744303,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "43umuHnRhznVSYVFHDjJJmNL2aKBV9ih7hrWyL8fpump",
@@ -5386,7 +5838,7 @@
     "alerted_at": 1784744251,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Roq28gTsGhESpxvvUadGvXysgWVterBLtF4KGnFpump",
@@ -5394,7 +5846,7 @@
     "alerted_at": 1784744223,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "46GjpobVs3sXvzZUQUJhniZrwgcoJGzPpb3ziCAypump",
@@ -5402,7 +5854,7 @@
     "alerted_at": 1784744203,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FYubZkgbJXoXzYAzgLCtmvWknenmn6TEMDxipWdhpump",
@@ -5410,7 +5862,7 @@
     "alerted_at": 1784744169,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3pYucpERBetXa1osHo8fMKAouRcpdgMEpvWQT8bnpump",
@@ -5418,7 +5870,7 @@
     "alerted_at": 1784744078,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8EPS8u8Pz4nNAoRLqriw77TLec2gAMHipY6d47yshKWn",
@@ -5426,7 +5878,7 @@
     "alerted_at": 1784744035,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "82n34jpPCM6eGaGnwh5abaMC1PJn98pB6MGbtVi9pump",
@@ -5434,7 +5886,7 @@
     "alerted_at": 1784743946,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "H9uZKh9GZ3ovNeSSpqSEQku2ViTYCEXwxRGrVsvBpump",
@@ -5442,7 +5894,7 @@
     "alerted_at": 1784743853,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HXb1xyTBMjTtQHLcAgtJpW3YZHZUsDxrdHFCKdV9awsU",
@@ -5450,7 +5902,7 @@
     "alerted_at": 1784743836,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9emdEQWmVCdmULoR6wJJmbWexQB6iXkvYpieb7Qpump",
@@ -5458,7 +5910,7 @@
     "alerted_at": 1784743806,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "37E24SZv8tKyqLd8cQJX5pAnKjCHPnKYtYRt9KpPpump",
@@ -5466,7 +5918,7 @@
     "alerted_at": 1784743639,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "2DtQZ7o49MKeK1eMxJSbF4RfwN8vcXCRvbGr2Qjk6C8Y",
@@ -5474,7 +5926,7 @@
     "alerted_at": 1784743616,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EKuGG6DCKEKhz2LwKyeenV2oes97wgV6CHG18UhSpump",
@@ -5482,7 +5934,7 @@
     "alerted_at": 1784743541,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "A3FxfAGM64TbZxzSoYAMyUe7aP8siMM33i3n54ufpump",
@@ -5490,7 +5942,7 @@
     "alerted_at": 1784743490,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5VyqSCD8Hdy3eg8YQSdYtduudEZNsQVxGmZf8iabpump",
@@ -5509,7 +5961,7 @@
     "alerted_at": 1784743322,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EztagtjjBdHFmLHUpueuC7ckFiYhjmMYAvmMWcoipump",
@@ -5517,7 +5969,7 @@
     "alerted_at": 1784743305,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9zwnWUKdMRQH6EtugdpobgWMfmd4vbtHfEvhVSgDxjkK",
@@ -5525,7 +5977,7 @@
     "alerted_at": 1784743285,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DHc1fx45eYq1pk8bVd2yiLJ6prqsi4xqD7JC63Yfpump",
@@ -5533,7 +5985,7 @@
     "alerted_at": 1784743148,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4uMv3zWFr7w2mKo86jvRqSpsi3qTtwekE1bChZmspump",
@@ -5541,7 +5993,7 @@
     "alerted_at": 1784743006,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3d5bvQK47QS3vFK1i9VV3NRxoVEW1ZHssJ8yHFiipump",
@@ -5549,7 +6001,7 @@
     "alerted_at": 1784742733,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FU7sjvKBZkkpeirPz3Y6VgewL3yyPpRVDzN7Y1Ljpump",
@@ -5557,7 +6009,7 @@
     "alerted_at": 1784742564,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CLB8qPM42QsC57fdtHom7yyXfZwNdvLyUgzURzn38YsZ",
@@ -5565,7 +6017,7 @@
     "alerted_at": 1784742502,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9E3ZNoJMZxeZ4j642CF86ucT8F1DXdv6BPSmgMYNpump",
@@ -5573,7 +6025,7 @@
     "alerted_at": 1784742494,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GiUc6tG7Hyb8gcgzj57WmB3VEyiCVtYxo8x4w7Vf6MbW",
@@ -5581,7 +6033,7 @@
     "alerted_at": 1784742400,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AQaHhXCPmaHeyR9ivr1uc15Z22TTF8t3dQBUo6Gkpump",
@@ -5589,7 +6041,7 @@
     "alerted_at": 1784742298,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FJzj2r6SEAez2oYnwf5wd8pixP9YhY2ayjBcSVLfpump",
@@ -5597,7 +6049,7 @@
     "alerted_at": 1784742251,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8AAPMcLvmh47YvCn519bvH6zLXde3WxnKBpsTrXXpump",
@@ -5605,7 +6057,7 @@
     "alerted_at": 1784742236,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7AVB9viRcpmr8gRMTCAYSmhP7gbuBMpBR51DMjwcpump",
@@ -5624,7 +6076,7 @@
     "alerted_at": 1784742186,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "A288Rx9YK9mfJmZLhrDaHf4aQyDff8z7qHJJZF6tpump",
@@ -5632,7 +6084,7 @@
     "alerted_at": 1784742145,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3Gj2iQSGckTJ6Z31qhwQ5ei7sSDxXRQTkAg9aYBApump",
@@ -5640,7 +6092,7 @@
     "alerted_at": 1784742067,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "wJkbut8kyoDjeGn8UuaW99HY8Qygcne3ftbHagxpump",
@@ -5648,7 +6100,7 @@
     "alerted_at": 1784741945,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "D8uYAkREg4PQfyFLVjB9677LkWwDEjtxwqvfZntopump",
@@ -5656,7 +6108,7 @@
     "alerted_at": 1784741838,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8Ha4T4VhXNRWV2L6YMkJy4Si1oGfjeSGi9ygetJ3nLBN",
@@ -5664,7 +6116,7 @@
     "alerted_at": 1784741726,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3FpLkfLfxw47EQN5PLaq11bBZKEpFinZeDMjyTUbpump",
@@ -5672,7 +6124,7 @@
     "alerted_at": 1784741716,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6At51LdPv2MKw83ChezMPkxeuTqU8Qs8XMszE6ixkK7Y",
@@ -5691,7 +6143,7 @@
     "alerted_at": 1784741574,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "F9cDbvvJwA3M2tThbVBnYkTEwguQdgACc6d4fQAzpump",
@@ -5699,7 +6151,7 @@
     "alerted_at": 1784741513,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5Wq18ZZT5sWofzhWtj3DFDAwC3kRSUCtsZ3oh8zmpump",
@@ -5718,7 +6170,7 @@
     "alerted_at": 1784741370,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BK7MndxNuCfMfBBtdSAMxMS6ZEGDRpWeQy1QREc4pump",
@@ -5726,7 +6178,7 @@
     "alerted_at": 1784741327,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BJiCwKWmQGJJCPNnvCAG49oPwgNTAHfgkVnuKCsvpump",
@@ -5756,7 +6208,7 @@
     "alerted_at": 1784740951,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8KF34ojmSQS7Ey6RoRuR6UEWJi5cAK7deMq6uonxpump",
@@ -5775,7 +6227,7 @@
     "alerted_at": 1784740704,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "6MYDo8PF4a537mjKvF35BgCAyKKPB7Q7nC4TXg7Wpump",
@@ -5783,7 +6235,7 @@
     "alerted_at": 1784740615,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7FRssdtiLrjbdiyJDSAS5YaCwtzrQcfXmoHb7wsQpump",
@@ -5802,7 +6254,7 @@
     "alerted_at": 1784740327,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FeGe5cMHajs4B4xmmf4ha68e4jPuMst6F3tu5PxBpump",
@@ -5810,7 +6262,7 @@
     "alerted_at": 1784740292,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HkdH4dxuFyVcf29nNi88yqtwwFPmZs2BgdRbuZ3Uv4ET",
@@ -5829,7 +6281,7 @@
     "alerted_at": 1784740126,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Ej2xA7F9Jx2xJSEa7mF5Ueh4dZbfwcAqs5Ac23QUpump",
@@ -5837,7 +6289,7 @@
     "alerted_at": 1784740050,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "7qmNiCHTGJSUPnvogeYVFWoNzn9Ydjyrc6Y471bVpump",
@@ -5856,7 +6308,7 @@
     "alerted_at": 1784739867,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "AKHWhAuCTVKdGXZ2BvzU2DcK4BEuABSKwQbnVwDYpump",
@@ -5864,7 +6316,7 @@
     "alerted_at": 1784739755,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GoPFKKN4sExTGFSYgQVLs1RdcaBCXoW8yfFzhZsepump",
@@ -5872,7 +6324,7 @@
     "alerted_at": 1784739404,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GP1VTRjtF7oUCuML5EK7jDvhE2GzsPNyo5zebpAQpump",
@@ -5880,7 +6332,7 @@
     "alerted_at": 1784739313,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EQg4gjnsYtKBpAfhKeJSfprL5YDVC9kvRKx6U3gqpump",
@@ -5910,7 +6362,7 @@
     "alerted_at": 1784739066,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "EWZqresB41KroZdBiJe1bgAKgsjBkHXALgbmzsjKpump",
@@ -5951,7 +6403,7 @@
     "alerted_at": 1784738644,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "3HMTqNz7gcL1stB4Tfk1GWtHRWctUodvHup5QPU7q2w4",
@@ -5981,7 +6433,7 @@
     "alerted_at": 1784738534,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HGASwrmJwGwAcNd78GoZZQVVsiLaU3useT1c9U7Lpump",
@@ -6000,7 +6452,7 @@
     "alerted_at": 1784738142,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4Ui4SaALj63p1p6w455gTYK4PAGeh3qDNsmbdM7zpump",
@@ -6019,7 +6471,7 @@
     "alerted_at": 1784738069,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DVovJvSbkT8eEGj5op2yL6svQWTGVDqEQGuC3WVcpump",
@@ -6049,7 +6501,7 @@
     "alerted_at": 1784737958,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "ChP21HUx4gGHrAyQR55doEZ94ymTCepXFNeaCMubpump",
@@ -6068,7 +6520,7 @@
     "alerted_at": 1784737830,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "RvNPQ4rgtfaK2q5FEoTnAV65copzYpTVTAfAUFdDPnm",
@@ -6076,7 +6528,7 @@
     "alerted_at": 1784737830,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "GJhgUm7obTrH8UDzRwsyhJXBp6jnJNUUEz1qHBCEfcap",
@@ -6084,7 +6536,7 @@
     "alerted_at": 1784737710,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "996nESuJbotc9quTFbyF2qVK42pTPzqabGAkSXCepump",
@@ -6092,7 +6544,7 @@
     "alerted_at": 1784737620,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "C2mpvMMyi3vkUpFqEyTZVjmppcZgDK9gBRrJXttapump",
@@ -6100,7 +6552,7 @@
     "alerted_at": 1784737061,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "JEAGyKAr43SzEyzA5S9ftk58C766xY8oNP6BBvWcpump",
@@ -6108,7 +6560,7 @@
     "alerted_at": 1784736867,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9sfCBh91WTEN2fx4HkAcUVjcHCvqqgTTkoEwsc96qJui",
@@ -6116,7 +6568,7 @@
     "alerted_at": 1784736772,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "E3Nve1cMk4PBskzuDnmUZ7Zu1Q2ACmzhpA1fxP51pump",
@@ -6124,7 +6576,7 @@
     "alerted_at": 1784736667,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HFEhH2dwanFgfpSqPpKs7BKpkgCVBBBg7b23F8gLpump",
@@ -6132,7 +6584,7 @@
     "alerted_at": 1784736566,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FJN1CBBQL4Fjecj2hPmsKHdMbNjX468RazwUoDkXpump",
@@ -6140,7 +6592,7 @@
     "alerted_at": 1784736487,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J5X2E26WfeTMtqYHVpXSRB3tn7d6cF8qXNsWsREJpump",
@@ -6159,7 +6611,7 @@
     "alerted_at": 1784736202,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "DnrcdQVH7fdbmm4EyD7LjT9mNNozF5HuWMeKcpvjpump",
@@ -6178,7 +6630,7 @@
     "alerted_at": 1784736013,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9GHjeS9RQvgEuURSjwBYgpGmshMyi5HsxZKNFbkpump",
@@ -6186,7 +6638,7 @@
     "alerted_at": 1784735829,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "G3VuPtzrnr1Xfkmq5WmQxyCcJCZwQsoeXFM7c3aNpump",
@@ -6194,7 +6646,7 @@
     "alerted_at": 1784735757,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "HJq6WAZiqHoq3cX4vEeRz97vuFj4XGEVaGyzXSxypump",
@@ -6202,7 +6654,7 @@
     "alerted_at": 1784735433,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "45JpZLeJnhyQRucZP8GoGVcGvpUt5LTxRyewT2Yrpump",
@@ -6210,7 +6662,7 @@
     "alerted_at": 1784735138,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8gTq9vvkJV9SVf4XQq7Cq9TyaEScWLGKfpK1URNFpump",
@@ -6218,7 +6670,7 @@
     "alerted_at": 1784734486,
     "minute_offset": 3,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8xYuwH7ixmaVbhVzU55kmRnNm2LDC5qopP6ea8eLpump",
@@ -6226,7 +6678,7 @@
     "alerted_at": 1784734024,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "YwQF6HvXzJXB1HweKot5TqUZAaUas8V4tRvRUfnpump",
@@ -6234,7 +6686,7 @@
     "alerted_at": 1784734007,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8mYRfUuBf1xdR3j2cJofCVbKy2paMf2kSzUe3ae8pump",
@@ -6242,7 +6694,7 @@
     "alerted_at": 1784733894,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "4Y2aUTAhhdCmSky2SFJuiRMk7zw32FxJx1d54gBspump",
@@ -6250,7 +6702,7 @@
     "alerted_at": 1784733827,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Cw4QujhcSxN28hAi1fPLz7rc94EeLBLXHpJRH3Uzpump",
@@ -6258,7 +6710,7 @@
     "alerted_at": 1784733650,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "Fdjw5Qe4gfjSSMRqqxCHS8xrQ2esR3AQSLifwioC3gds",
@@ -6277,7 +6729,7 @@
     "alerted_at": 1784733295,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "J1CtgRstUqiTu6zxjmc99QwWMJYY7A8mDb6zQym5GEcL",
@@ -6285,7 +6737,7 @@
     "alerted_at": 1784733189,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8WEbM2RSSp8hsikx2Azk3z2Bm6HmyZS2BpTLMSeJpump",
@@ -6293,7 +6745,7 @@
     "alerted_at": 1784733112,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "8VTQ7DYnKHsN47194oE4BqjuRNLtiv3JHSqJHHg9WZgp",
@@ -6301,7 +6753,7 @@
     "alerted_at": 1784733084,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "FsaxZXZp1v4XsJV1yMfk94waoVfhsBTcqbZEm1Ykpump",
@@ -6309,7 +6761,7 @@
     "alerted_at": 1784732956,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "9YMQVYxujiCsdnE8PiCFdagnt2affh3HvCNsJdmbpump",
@@ -6317,7 +6769,7 @@
     "alerted_at": 1784732824,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CuvNNJUZ1xDdFeoA4iXoPW6i4Zimud3mKbcAgJqnpump",
@@ -6325,7 +6777,7 @@
     "alerted_at": 1784732746,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "63uaZw35YPHz3xdwbmsxL3YaEXwZWiqnUURffuBwwt8D",
@@ -6333,7 +6785,7 @@
     "alerted_at": 1784732613,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "B1vuzqTrKYzg2cKrp6T7tpWcndEoV29BE5PeWZ6fpump",
@@ -6341,7 +6793,7 @@
     "alerted_at": 1784732567,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "BSyipVZwsKDtFg7jn5HWXjk4yaiiDGHpWCU4fPMtpump",
@@ -6371,7 +6823,7 @@
     "alerted_at": 1784732106,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5JGWJEwruAFZDG67GyQEQ8h2jD1P6JVi9mXbeApwoBFM",
@@ -6379,7 +6831,7 @@
     "alerted_at": 1784731995,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "64NtoaWyeWir6M87GffQ6conBvCsNZSR5CHsPKRQpump",
@@ -6387,7 +6839,7 @@
     "alerted_at": 1784731847,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CAvuQKQBKvPNieuLZLruhYWL4g5jrfAiCLwApvR5pump",
@@ -6395,7 +6847,7 @@
     "alerted_at": 1784730955,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "CxPvmGq8trFkwybKAAf7v7sbnNQirj1Rnv15FsQWpump",
@@ -6414,7 +6866,7 @@
     "alerted_at": 1784729237,
     "minute_offset": 2,
     "claim": "team is exiting \u2014 price not yet broken",
-    "outcome": "pending"
+    "outcome": "ceased_trading"
    },
    {
     "mint": "5jvJtp5Vzi1x2NiGE2RpQFp2p4oQyNFUXFHDv7UVpump",

@@ -30,6 +30,7 @@ from src.common.db import get_connection
 
 ROOT = Path(__file__).parent.parent
 MATURITY_S = 65 * 60          # grade only alerts at least this old
+CEASED_TRADING_S = 24 * 3600  # tape silent this long => the coin is gone, not pending
 PREWARN_CLAIM_S = 600         # the pre-warning's claim: team exits within 10 min
 LIVE_SINCE = 1783980000       # 2026-07-13 ~02:40 UTC — calibrated-threshold deploy
 
@@ -45,13 +46,28 @@ def _price_at(pts, ts):
 
 
 def grade_exit_alarm(alert_ts: int, exit_ts: float | None, collapse_ts: float | None,
-                     pts: list[tuple[int, float]]) -> dict:
+                     pts: list[tuple[int, float]], now_s: int | None = None) -> dict:
     """Grade one team-exit alarm: what did exiting on it save? Pure."""
     out: dict = {"outcome": "pending"}
     p0 = _price_at(pts, alert_ts)
     p60 = _price_at(pts, alert_ts + 3600)
     if not pts or p0 is None or p0 <= 0 or pts[-1][0] < alert_ts + 3600:
-        out["outcome"] = "ungradable" if pts and pts[-1][0] >= alert_ts + 3600 else "pending"
+        if pts and pts[-1][0] >= alert_ts + 3600:
+            out["outcome"] = "ungradable"
+        elif pts and now_s is not None and now_s - pts[-1][0] > CEASED_TRADING_S:
+            # THE COIN STOPPED TRADING. Measured 2026-09-27: ALL 462 alerts sitting in
+            # "pending" were this — not one was our collection boundary. Calling it
+            # pending implies it may still resolve; it never will, because no future tape
+            # extends a coin that has stopped trading.
+            #
+            # And it is not neutral. A coin that ceases trading within an hour of the
+            # alarm is the alarm being RIGHT in the most emphatic way available: there
+            # was no later exit to be had at any price. Excluding these from precision
+            # means the headline is computed on SURVIVORS ONLY, which selects against
+            # the alarm. Reported as its own category, never folded into precision.
+            out["outcome"] = "ceased_trading"
+        else:
+            out["outcome"] = "pending"
         return out
     ratio = (p60 or 0.0) / p0
     out.update({
@@ -121,7 +137,7 @@ def build() -> dict:
                         if gts and t.get("time_to_collapse_s") is not None else None)
             exit_abs = (gts + t["time_to_team_exit_s"]
                         if gts and t.get("time_to_team_exit_s") is not None else None)
-            g = grade_exit_alarm(r["alerted_at"], exit_abs, coll_abs, tape(m))
+            g = grade_exit_alarm(r["alerted_at"], exit_abs, coll_abs, tape(m), now_s=now)
         alarms.append({
             "mint": m, "symbol": sym.get(m) or m[:8], "alerted_at": r["alerted_at"],
             "minute_offset": r["minute_offset"], "claim": "team is exiting — price not yet broken",
@@ -139,6 +155,9 @@ def build() -> dict:
             if graded else None,
             "pending": sum(x["outcome"] == "pending" for x in rows),
             "ungradable": sum(x["outcome"] == "ungradable" for x in rows),
+            # coin stopped trading within the hour — permanent, and almost certainly the
+            # alarm being right. Never folded into precision; see grade_exit_alarm.
+            "ceased_trading": sum(x["outcome"] == "ceased_trading" for x in rows),
         }
 
     saved = [a["exit_saved_pct"] for a in alarms
@@ -190,11 +209,25 @@ def render_md(d: dict) -> str:
         ex = f"{a['team_exit_min']}m" if a.get("team_exit_min") is not None else "—"
         L.append(f"| {t} | ${a['symbol']} `{a['mint'][:8]}…` | {a['p_exit10']:.2f} "
                  f"| {a['outcome']} | {ex} |")
+    es = ea["summary"]
+    ceased = es.get("ceased_trading", 0)
     L += ["", "## Exit alarms (live: “team is exiting — price not yet broken”)", "",
-          f"fired **{ea['summary']['fired']}** · graded {ea['summary']['graded']} · "
-          f"price lower 1h later {pct(ea['summary']['precision'])} · median saved "
+          f"fired **{es['fired']}** · graded {es['graded']} · "
+          f"price lower 1h later {pct(es['precision'])} · median saved "
           f"**{ea['median_saved_pct'] if ea['median_saved_pct'] is not None else '—'}%** "
-          f"of position · pending {ea['summary']['pending']}", "",
+          f"of position · ceased trading {ceased} · ungradable {es['ungradable']} "
+          f"· pending {es['pending']}", "",
+          f"> **Read the precision with its denominator.** It is computed on the "
+          f"**{es['graded']} of {es['fired']}** alarms whose coin was still trading an hour "
+          f"later. A further **{ceased}** stopped trading inside that hour, so no "
+          f"1h price exists to compare against and they cannot enter the ratio.",
+          ">",
+          f"> Those {ceased} are not neutral and they are not pending — no future data "
+          f"will resolve them. A coin that ceases trading within an hour of the alarm is "
+          f"the alarm being right in the starkest way available: there was no later exit "
+          f"to be had at any price. **So {pct(es['precision'])} is measured on survivors, "
+          f"and survivorship here selects AGAINST the alarm, not for it.** Both numbers "
+          f"are shown because quoting either alone would mislead in opposite directions.", "",
           "| time (UTC) | coin | alarm at | outcome | 1h later | saved |", "|---|---|---|---|---|---|"]
     for a in ea["alerts"][:50]:
         t = time.strftime("%m-%d %H:%M", time.gmtime(a["alerted_at"]))
