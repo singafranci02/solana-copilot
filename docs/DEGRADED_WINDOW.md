@@ -27,6 +27,22 @@ recorded, which is what this file is for.
   token_buyers               BC-phase purchase records
   graduation_market          liquidity / market cap / price at graduation
 
+## RECOVERABLE, so do not panic about these
+
+  platform verification     Every coin graduating now lands as platform='unverified'
+                            and is therefore excluded from alerts, training and the
+                            record (fail-closed, working as designed). This is PENDING,
+                            NOT LOST: scripts/reresolve_platforms.py exists precisely to
+                            drain that bucket and runs every ~10 min. It also needs the
+                            Solana Tracker key, so the backlog GROWS until the key is
+                            replaced and then drains. The platform verdict comes from the
+                            creation transaction, which is permanent on-chain.
+                            Expect `eval.audit --quick` to FAIL the
+                            "no unverified BACKLOG" check for the whole window. That is
+                            the fail-closed rule reporting honestly, not a regression.
+
+## NOT recoverable — these are the real loss
+
 NONE of these are recoverable later: the bonding-curve transaction window closes, and
 market state at graduation is point-in-time. Re-running a backfill after the key is fixed
 will NOT repair coins from this window.
