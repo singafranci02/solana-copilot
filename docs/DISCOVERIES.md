@@ -157,7 +157,7 @@ classic research population is 1,560 coins, so a month of running would have clo
 doubled it. The on-chain part could have been re-derived; the holder, social and market
 snapshots could not. They are simply gone.
 
-**They are running PARTIALLY DEGRADED** — see `logs/DEGRADED_WINDOW.md`. The Solana
+**They are running PARTIALLY DEGRADED** — see `docs/DEGRADED_WINDOW.md`. The Solana
 Tracker key expired during the pause, so bonding-curve records, buyer records and
 market-state-at-graduation are NOT being collected for coins graduating right now, and
 cannot be backfilled later. The swap tape, holders and social capture are unaffected.
