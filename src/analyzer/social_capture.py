@@ -67,6 +67,28 @@ def extract_domain(url: str | None) -> str | None:
     return host[4:] if host.startswith("www.") else host or None
 
 
+# SHARED PLATFORMS. A "website" that points at one of these is a social link, not a
+# site the team built, and its WHOIS age is the PLATFORM's age. Measured 2026-08-26:
+# 313 coins pointed at x.com (33 yrs), 129 at tiktok.com, 17 at nasa.gov (29 yrs),
+# which is why website_domain_age_days read a median of 19.6 YEARS and was useless as
+# a costly signal — see NEGATIVE_RESULTS #29. Only a self-hosted domain carries the
+# commitment the signal is supposed to measure.
+PLATFORM_HOSTS: frozenset[str] = frozenset({
+    "x.com", "twitter.com", "t.me", "telegram.me", "tiktok.com", "instagram.com",
+    "youtube.com", "youtu.be", "reddit.com", "facebook.com", "medium.com",
+    "linktr.ee", "discord.gg", "discord.com", "github.com", "notion.site",
+    "pump.fun", "dexscreener.com", "birdeye.so", "axiom.trade", "linktree.com",
+})
+
+
+def is_self_hosted(domain: str | None) -> bool:
+    """True when the domain is the team's own, not a shared platform."""
+    if not domain:
+        return False
+    d = domain.lower()
+    return not any(d == h or d.endswith("." + h) for h in PLATFORM_HOSTS)
+
+
 def parse_whois_creation(text: str) -> int | None:
     """Domain-age in days from a WHOIS response's creation date, or None."""
     m = _WHOIS_CREATED.search(text or "")
@@ -135,6 +157,7 @@ async def capture_social(meta) -> dict:
         "has_website": bool(domain),
         "tg_members": None, "website_live": None, "website_status": None,
         "website_final_url": None, "website_domain_age_days": None,
+        "website_self_hosted": int(is_self_hosted(domain)),
         "captured_at": int(time.time()),
     }
     async with aiohttp.ClientSession(headers=_UA) as session:
@@ -150,7 +173,10 @@ async def capture_social(meta) -> dict:
             out["website_live"] = live
             out["website_status"] = status
             out["website_final_url"] = final
-    if domain:
+    # WHOIS only for self-hosted domains. On a platform link it returns the platform's
+    # age, which is noise dressed as a costly signal — and it wastes a network round
+    # trip to learn that x.com is old.
+    if domain and out["website_self_hosted"]:
         out["website_domain_age_days"] = await asyncio.to_thread(_whois_domain_age_days, domain)
     return out
 
@@ -160,11 +186,12 @@ def upsert_social(conn, token_mint: str, s: dict) -> None:
         """INSERT OR REPLACE INTO graduation_social
            (token_mint, captured_at, has_twitter, has_telegram, has_website,
             tg_members, website_live, website_status, website_final_url,
-            website_domain_age_days)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            website_domain_age_days, website_self_hosted)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (token_mint, s["captured_at"], int(s["has_twitter"]), int(s["has_telegram"]),
          int(s["has_website"]), s["tg_members"],
          None if s["website_live"] is None else int(s["website_live"]),
-         s["website_status"], s["website_final_url"], s["website_domain_age_days"]),
+         s["website_status"], s["website_final_url"], s["website_domain_age_days"],
+         s.get("website_self_hosted", 0)),
     )
     conn.commit()

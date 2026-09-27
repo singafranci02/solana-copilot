@@ -806,3 +806,379 @@ snapshots) inherits the selection of that enrichment.
 CONCLUSION: the graph is worth keeping as DESCRIPTION — it answers "who moves with
 whom" and the pairs recur — and it is not an entry signal. Consistent with #19 and
 #22: structure in this market is measurable, persistent, and does not convert.
+
+---
+
+## #25 — own-order impact was never modelled; it kills the LEVEL and leaves the GAP (2026-08-24)
+
+Every follow-return number in this project filled at the MEDIAN of a print window.
+A median print is a MID: it pays no spread and no impact. Since those numbers all sit
+within a few points of 1.000 (0.948x in #19, +0.0454 recurring gap, 1.0032 top
+quartile), an unmodelled cost of a few points was potentially the whole result.
+
+MEASURED, not assumed (545 coins, ~300k trades, first 30 min). Comparing the median of
+the 5 prints BEFORE a trade to the 5 AFTER:
+
+    size       buy impact    sell impact
+    0.04 SOL      +0.14%        -0.40%
+    0.35 SOL      +0.72%        -1.06%
+    0.69 SOL      +1.15%        -1.50%
+    1.31 SOL      +2.03%        -2.27%
+    2.66 SOL      +2.80%        -3.30%
+
+Power-law fits R^2 = 0.979 / 0.986; impact is SUB-linear and sells cost more than buys
+at every size (a one-sided tape). Now in src/analyzer/impact.py, swept by
+eval/impact_cost.py. Two measurement traps found on the way, both worth remembering:
+
+  * a mid that STRADDLES the trade cancels own-impact and recovers only the ~1.3%
+    spread — the first pass looked flat in size and was measuring the wrong thing.
+  * the >=10 SOL bucket reads ~0.00% impact. 70% of it is five coins doing balanced
+    high-frequency round-trips. It is not a market fact; the fit is capped at 5 SOL.
+
+THE LEVEL DIES WITH SIZE (653 anchor-gated coins, 5,602 trades, bootstrapped by wallet):
+
+    size    mean      95% CI              P(<=1)
+    0.00    0.9973    [0.9814, 1.0125]     64.2%
+    0.25    0.9912    [0.9748, 1.0067]     87.0%
+    1.00    0.9834    [0.9669, 0.9997]     97.7%
+    2.00    0.9756    [0.9590, 0.9920]     99.9%
+    5.00    0.9629    [0.9464, 0.9799]    100.0%
+
+At zero size it is already indistinguishable from breakeven; every tradeable size is
+losing. There is no position size at which following team buys makes money.
+
+THE GAP DOES NOT MOVE — and this is the part worth keeping:
+
+    size    recurring   one-off      gap                  P(gap<=0)
+    0.00      1.0239     0.9846    +0.0394 [+.0104,+.0695]   0.3%
+    1.00      1.0099     0.9707    +0.0392 [+.0084,+.0723]   0.8%
+    5.00      0.9891     0.9503    +0.0388 [+.0065,+.0733]   1.0%
+
+A cost applied to both arms cancels in the difference, and even the take-profit
+non-linearity (a sized order must clear TP *plus its own exit impact* to fill) did not
+break it. So the recurring-wallet trait is NOT an artifact of ignoring execution cost —
+that question is now closed. It replicates the published +0.0454 at +0.0394 on a 3.3x
+larger sample.
+
+CONCLUSION, and it is the same shape as #19/#22/#24: the signal is a real RANKING and
+not a trade. Impact is what separates the two — it destroys the level while leaving the
+ordering intact, which is precisely why an avoidance score survives and an entry does
+not. Use the recurring-wallet trait to decide what NOT to follow. Never size into it.
+
+OPEN, NOT RESOLVED: the size-0 mean here is 0.9973 [0.9814, 1.0125] against #19's 0.963
+for the comparable +20%/600s rule, and 0.963 falls below this CI. The anchor gate
+accounts for part of it (ungated the figure was 1.0058), and the sample is 653 coins
+against #19's 195, but the two have NOT been reconciled. Do not quote either as the
+settled figure until they are.
+
+---
+
+## #26 — it is not a game: players do not condition on each other (2026-08-25)
+## >>> SUPERSEDED BY #27 (2026-08-25). The nulls below were an artifact of how players
+## >>> were classified. Kept in full, unedited, because the error is the lesson.
+
+
+The research track was resting on one scalar (revealed_target). Fair challenge: one
+variable is a statistic, not a game. So the game representation was actually built —
+src/analyzer/strategy_panel.py, a per-coin/per-interval/per-player-class action+state
+panel on the pre-registered GRID_EDGES, reconciling exactly to the raw tape (0 mismatches
+over 287 coins / 474,173 trades) — and the defining property of a game was tested:
+do players best-respond to each other?
+
+560 coins, 10,080 coin-intervals, within-coin Spearman aggregated across coins,
+bootstrapped BY COIN (cross-coin activity differences cannot enter):
+
+    B1  team sell  <- crowd inflow (prev)    +0.021  [-0.005, +0.043]   P(null) 13.5%
+    B2  crowd flow <- team sell   (prev)     -0.035  [-0.069, -0.004]   P(null)  2.5%
+    B3  team sell  <- pool depth, time out   +0.211  [+0.187, +0.239]   P(null)  0.0%
+    B4  |B1|-|B2| paired by coin             -0.017  [-0.037, -0.002]
+
+B1 IS NULL. The team does not preferentially sell into retail inflow. Worth recording
+because Kyle (1985) camouflage is the stated grounding for tv_net_flow_recent in Model A
+— the feature may still earn its slot on prediction, but not on this mechanism.
+
+B2 is non-null, NEGATIVE, and negligible. The crowd does respond to team selling — by
+withdrawing — at rho = -0.035. A feedback loop exists and is practically nothing.
+
+B3 LOOKED STRONG AND DISSOLVED UNDER A PLACEBO, the #24 lesson landing again:
+
+    team sell            vs depth   +0.211
+    team sell / depth    vs depth   +0.197   (capacity-scaled — not a ceiling artifact)
+    CROWD sell / depth   vs depth   +0.171   <- PLACEBO, overlapping CIs
+
+An unorganised crowd with no strategy shows nearly the same effect as the team, so this
+is a generic property of trading against depth, not a run dynamic. Its sign is backwards
+for Diamond-Dybvig regardless: selling is HIGHER when the pool is deeper, which is
+liquidity-seeking, not a run.
+
+THE MECHANISM, and it explains all four at once: THERE IS NO TIME FOR INTERACTION.
+Median team exit is 48s, and **42.7% of exits land inside the first 30s grid interval** —
+before any prior interval exists to have conditioned on. Best-response is undefined by
+construction for nearly half the population.
+
+CONCLUSION: this tape is not an interactive game. It is a RACE WITH A PRE-COMMITTED
+STRATEGY — the team decided before the coin graduated, which is why nothing conditions
+on anything, and which is exactly what TEAM_INTENT.md already said in different words
+("the modal team's entire plan is the graduation moment itself").
+
+WHAT THIS MEANS FOR THE TRACK. Game theory's value here is NOT interaction modelling —
+there is no measurable interaction to model. It is the COMMITMENT framing: the strategy
+is chosen ex ante, so the only estimable object is the parameters of that commitment,
+which revealed_target and the v5 hazard model already measure. The one-variable framing
+that prompted this work turns out to have been adequate — but now that is measured
+rather than assumed, which is the difference between a limitation and an excuse.
+
+Do not build a multi-agent interaction model on this tape without first showing the
+median team exit has moved materially later than 48s.
+
+---
+
+## #27 — #26 was wrong: a bad player partition manufactured the null (2026-08-25)
+
+#26 concluded "this tape is not a game" from B1 null / B2 negligible. **That conclusion
+was an artifact of the classification, and the owner called it before the measurement
+did:** good data can be biased toward null by a bad partition.
+
+#26 used three booleans and swept everything else into a residual "crowd" that was
+96.87% of trades. That residual was not the crowd:
+
+    wallets appearing on 5+ coins   6.5% of the bucket ... but 42.8% of ALL TRADES
+    max coins for one such wallet   276          (infrastructure, not retail)
+
+Re-partitioned by RECURRENCE — how many OTHER coins a wallet has traded, computed
+LEAVE-ONE-OUT so a wallet is never classified using the coin it is measured on (no
+cutoff date, no current-state table, nothing that can leak). 560 coins, same panel, same
+estimator, only the partition changed:
+
+    class            B1 team<-flow                B2 flow<-team
+    transient        +0.092 [+0.046,+0.117]       +0.076 [+0.040,+0.107]
+    occasional       +0.067 [+0.044,+0.092]       +0.065 [+0.036,+0.100]
+    frequent         +0.044 [+0.012,+0.079]       +0.037 [+0.013,+0.071]
+    infrastructure   -0.007 [-0.038,+0.025]       -0.029 [-0.059,-0.001]
+    -- #26 pooled     +0.021                       -0.035
+
+RETAIL AND INFRASTRUCTURE RESPOND WITH OPPOSITE SIGNS, both CIs excluding zero, along a
+clean monotone gradient. Pooled, they cancel. #26's -0.035 was the average of two real
+and opposing effects — textbook attenuation from misclassification, and the reason a
+four-class gradient is far stronger evidence than a two-way split (a gradient is hard to
+produce by chance).
+
+Under the rule pre-registered BEFORE looking: the magnitude clause (|B2| > 0.08) is NOT
+met (transient is +0.076, just under), but the sign-flip clause IS (-0.035 -> +0.076,
+CI excluding zero). Recorded precisely rather than reported as whichever clause flatters
+the result.
+
+WHAT IS **NOT** ESTABLISHED, and the temptation here is real. B1 ~= B2 within every class
+(+0.092 vs +0.076 for transient, heavily overlapping). Directional best-response should
+be ASYMMETRIC; near-symmetry is the signature of a COMMON TIME-VARYING DRIVER — a price
+move that both attracts retail and triggers team selling — not of players reading each
+other. So:
+
+  ESTABLISHED    the partition determines the answer; retail and bots behave oppositely
+  NOT ESTABLISHED  that anyone is best-responding to anyone
+
+#26's headline ("not a game") is withdrawn as unsupported. It is NOT replaced with "it
+is a game" — that would repeat the same error in the opposite direction. The honest
+state is that the interaction question is REOPENED and undecided, and deciding it needs
+a design that can separate a common driver from a response (instrumenting on something
+that moves one player and not the other).
+
+TWO METHOD LESSONS, both cheap next time:
+  * A RESIDUAL CLASS IS NOT A CLASS. "everything else" at 96.87% of trades guaranteed a
+    mixture. Any class-conditioned claim must first show the class is homogeneous on the
+    dimension that matters.
+  * The behavioural CLUSTERING attempted first FAILED its own checks and was discarded
+    rather than shipped: silhouette 0.274, and held-out avg_exit_order flat at 7.27-8.09
+    across all 8 clusters, i.e. no cluster was insider-like. A strict temporal holdout
+    was also infeasible (bc_accumulation coverage is concentrated in a few recent weeks,
+    leaving a ~5-day test window). The simple recurrence split is leak-free BY
+    CONSTRUCTION and did the job the clustering could not.
+
+---
+
+## #28 — (POSITIVE) the payoff gradient: profit rises with how many coins you trade (2026-08-26)
+
+The first question about this tape that requires predicting NOTHING. Every trade records
+the SOL that moved, so a participant's profit is arithmetic on observed flows.
+eval/payoff_matrix.py, 637 classic organic coins, realised SOL, wallets whose ENTIRE
+cost basis is in the post-graduation tape, bootstrapped by coin.
+
+CONSERVATION GATE PASSES EXACTLY (worst per-coin imbalance 0.000000 SOL): summed across
+classes, PnL equals the pool's net flow. Without that the table is arithmetic fiction —
+the first version of it failed this gate by 1,645 SOL and had a very persuasive story
+attached (see the METHOD FAILURES below).
+
+    class            mean SOL   median  %profit   95% CI of mean      total SOL
+    infrastructure    +19.795  +12.284    69.1%   [+13.66, +27.00]      +12,610
+    frequent           +4.078   +1.561    56.4%   [ +0.94,  +7.40]       +2,597
+    occasional         -1.063   +0.168    53.2%   [ -3.50,  +1.06]         -677
+    transient         -11.458   -0.037    47.7%   [-32.99,  +3.18]       -7,299
+
+MONOTONE IN RECURRENCE, and the two top classes have CIs excluding zero. The more coins
+a wallet trades, the more it makes.
+
+THIS LOCKS TOGETHER WITH #27. There, infrastructure FADES the team's exit (-0.029) while
+retail FOLLOWS it (+0.076). Here, the faders are the ones who profit. Two independent
+measurements, same ordering, consistent mechanism: the recurring end of the market is
+positioned correctly around the team's exit and the casual end is not.
+
+WHAT IS **NOT** ESTABLISHED: that retail loses. transient's CI includes zero and its
+median is -0.037 SOL. The established claim is that the RECURRING END WINS, which is a
+weaker and different statement. Quoting "retail loses 11 SOL a coin" would be quoting a
+mean whose interval contains zero — the #19 error in a new costume.
+
+THE TEAM'S PAYOFF IS **NOT COMPUTABLE** WITH CURRENT DATA, and this is a collection
+finding worth more than the table:
+  * only 39.1% of sampled coins have ANY bc_accumulation rows, so on the other 61% a
+    curve buyer's cost basis reads ZERO BY ABSENCE. This hits the team hardest — they
+    are the group that accumulates on the curve.
+  * 71.7% of curve buyers SOLD during the curve, and bc_accumulation records
+    bc_sell_count but NOT sell proceeds, so their recovered SOL is unobservable.
+  * absence of a bc row is AMBIGUOUS (no curve activity, or no data), so even the
+    post-grad-only filter admits team wallets for the wrong reason.
+  FIX: record SOL OUT during the bonding curve, not just a sell count. One column
+  unlocks the actor the whole project is about.
+
+TWO METHOD FAILURES, both caught by the gate rather than by review, both worth keeping:
+  * ERA CONFLATION. Curve spend happened BEFORE migration and never touched the
+    post-graduation pool; folding it into that pool's conservation identity made the
+    check unsatisfiable by construction (1,645 SOL). Conservation is now tested on
+    post-grad flows ALONE and the curve leg applied afterwards.
+  * INVISIBLE LOSERS. Wallets that bought the curve and never traded again have no
+    post-grad class, so their cost was silently dropped from the table while still
+    counted in the check. They now get their own class rather than vanishing — deleting
+    a population of losers flatters every remaining class.
+  The discarded first table read "team +5.81 mean, everyone else deeply negative": clean,
+  quotable, matching every prior about this market. That is exactly why it needed the
+  gate rather than a nod.
+
+---
+
+## #29 — the only costly signal we collect measures the wrong thing (2026-08-26)
+
+Signalling theory (Crawford-Sobel, already grounding V5_DESIGN) says cheap talk cannot
+separate types and only COSTLY signals can. #7 killed "is it a real project (website/X)"
+and that is exactly what the theory predicts: a website costs minutes. The untested
+question was whether a COSTLY version separates — and `website_domain_age_days` looked
+like one, because a three-year-old domain must have been bought and held before the coin
+existed.
+
+IT IS NOT MEASURING THE TEAM'S DOMAIN. It measures whatever host the link points at:
+
+    x.com          313 coins   median "domain age" 33.4 yrs
+    tiktok.com     129                             30.1
+    instagram.com  113                             22.2
+    nasa.gov        17                             28.9
+
+Distribution is bimodal — p10 = 1 DAY, median = 19.6 YEARS — because it mixes "the team
+registered a domain" with "the team pasted a social link".
+
+Tested anyway against team revealed target (strategy, not price), 621 classic organic
+coins: has_website gap -6.48 [-15.17,+0.88], has_twitter -1.08 [-11.85,+10.78], domain
+age +3.94 [-0.42,+11.47]. All null. Registered prediction was "cheap shows nothing,
+costly separates" — the cheap half held, the costly half did not, which under that
+pre-registration means the mechanism is unsupported. But the honest reading is that the
+COSTLY SIGNAL WAS NEVER TESTED, because the variable is not one.
+
+CORRECTED TEST IS SUSPENDED, not answered: excluding platform hosts leaves 59 coins
+against a 120 gate. Among those 59 the median self-hosted domain age is 1.01 years with
+p90 30.7 — the exact contrast a real test would want, and not enough of it.
+
+FIXED FORWARD: social_capture.py now records `website_self_hosted` and runs WHOIS ONLY
+on self-hosted domains (it was spending a network round trip to learn that x.com is old).
+Historical rows cannot be repaired — social state is point-in-time.
+
+---
+
+## #30 — conditioning payoffs on "is the coin running" is a SCALE artifact; the extraction RATE is constant (2026-08-26)
+
+#28 found profit rises with how many coins a wallet trades. This asked whether the coin's
+own environment moves that gradient — the hypothesis being that a dispersed cap table or
+a coin that is visibly running changes the game.
+
+RAW, it looked emphatic. Split on early crowd arrival (median 234 wallets), post-grad-only
+payoffs, conservation-clean:
+
+    transient       LOW -11.53   HIGH -60.79   gap -49.25
+    infrastructure  LOW  +8.41   HIGH +33.46   gap +25.05
+
+"Popularity is where extraction happens" — clean, intuitive, and WRONG. High-arrival coins
+trade 941 SOL median against 366 for low-arrival, 2.6x. Expressed as a share of the coin's
+OWN volume the strata are indistinguishable:
+
+    class            LOW arrival                 HIGH arrival
+    transient       -0.0068 [-0.0154,+0.0014]   -0.0060 [-0.0094,-0.0025]
+    occasional      -0.0035 [-0.0077,+0.0009]   -0.0037 [-0.0060,-0.0014]
+    frequent        -0.0005 [-0.0096,+0.0107]   -0.0049 [-0.0095,-0.0002]
+    infrastructure  +0.0294 [+0.0127,+0.0488]   +0.0233 [+0.0122,+0.0346]
+
+THE CONDITIONING HYPOTHESIS IS DEAD; a better result replaces it. INFRASTRUCTURE EXTRACTS
+A NEAR-CONSTANT ~2.4% OF EVERY COIN'S TRADED VOLUME, CI excluding zero in both strata,
+whether or not the coin is running. A rate generalises where a conditional absolute number
+does not, and it is the first quantity here that behaves like a market constant.
+
+NOT TESTED, stated so it is not mistaken for tested: the CONCENTRATION split
+(top3_holder_pct; raw infrastructure +35.16 dispersed vs +5.96 concentrated) was NOT
+re-run under volume normalisation. Given the arrival split dissolved completely, the
+prior should be that concentration is the same artifact until someone shows otherwise.
+Do not quote the raw concentration numbers.
+
+THE LESSON, third time this session after the #26 partition and the #28 conservation gate:
+an absolute-SOL difference between strata is a scale statement until it is normalised.
+
+---
+
+## #31 — (POSITIVE for the status quo) the team label's weak evidence is NOT diluting the exit signal (2026-08-26)
+
+78.7% of team members are admitted on `overlap >= 1.0` — "bought during the curve and
+still holds" — which every patient early buyer satisfies, and 32.6% carry no coordination
+evidence at all. Worse, CLAUDE.md's "26.7% insider precision" was ground-truthed against
+FAST SELLING, the exact quantity time_to_team_exit_s measures, so it cannot detect its own
+contamination. This looked like the most serious open problem in the project.
+
+Evidence tiers added (src/analyzer/team_evidence.py), ADDITIVE — is_member untouched,
+asserted. 103,430 rows: B_STRONG 69.4%, C_BEHAVIOURAL 24.8%, A_PROVEN 5.9%. Fanout cap
+for shared_funder pinned at 25 BEFORE any behavioural look, from the observed maximum team
+size of 23, because the funder fanout distribution is p95=2 / p99=9 / max=4,383 and a
+percentile cap would have excluded real three-wallet teams.
+
+FIRST READ, AND IT WAS WRONG. Earliest sell by a member of each tier, per coin:
+
+    B_STRONG        35s  [29s,  42s]   n=535 coins
+    C_BEHAVIOURAL  150s  [128s, 199s]  n=598 coins
+
+4.3x apart, CIs nowhere near touching. It says the weak tier is dragging the label.
+
+IT IS A GROUP-SIZE ARTIFACT. Those are MINIMA, and the tiers do not have equal membership:
+B_STRONG carries a median 11 members per coin against C_BEHAVIOURAL's 5. A minimum over 11
+draws is smaller than a minimum over 5 by construction. Comparing INDIVIDUAL wallets with
+no minimum taken:
+
+    B_STRONG        260s [257s, 264s]  n=4,375 wallets
+    C_BEHAVIOURAL   265s [248s, 280s]  n=1,839 wallets
+
+INDISTINGUISHABLE. Under the rule registered before looking — "if the tiers are
+indistinguishable the contamination is harmless for the purpose the label serves" — THE
+BEHAVIOURAL CRITERION IS VINDICATED and Part 3 (re-deriving is_team and the whole label
+chain) is NOT justified. Do not re-derive.
+
+WHAT THIS DOES AND DOES NOT SAY. It does not say the label correctly identifies teams. It
+says structurally-evidenced and behaviourally-admitted members SELL AT THE SAME TIME, which
+is what the label is used for. Two readings survive and this test cannot separate them:
+the behavioural criterion really is catching team members, or both groups are equally
+contaminated. Either way, sharpening the evidence would not move the exit signal.
+
+STILL OPEN, and separate: RECALL. Of 57 provably co-controlled trader-slots — wallets
+funded by the SAME TRANSACTION as another trader on the same coin, a positive set with zero
+behavioural input — only 17 (29.8%) are labelled team. That is a coverage gap, not a
+precision one, and n=57 is too small to act on. A_PROVEN is also too rare to measure at
+all: 477 coins but a median of 1 member each, 28 wallets with sell records.
+
+KEPT ANYWAY: the tiers are stored and cost nothing, so any future claim about "the team"
+can state which tier it means.
+
+FOURTH CONTROL-DISSOLUTION THIS SESSION, after the #26 partition, the #28 conservation gate
+and the #30 volume normalisation. Every one of the four had a clean, quotable, intuitive
+story attached before the check. The pattern is now explicit enough to state as a rule:
+A DIFFERENCE BETWEEN GROUPS IS AN ARTIFACT UNTIL THE GROUPS ARE SHOWN TO BE COMPARABLE —
+in size, in activity, in scale, and in how the statistic was aggregated.

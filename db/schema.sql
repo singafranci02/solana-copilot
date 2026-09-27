@@ -309,6 +309,12 @@ CREATE TABLE IF NOT EXISTS bc_accumulation (
     bc_buy_count       INTEGER NOT NULL DEFAULT 0,
     bc_sell_count      INTEGER NOT NULL DEFAULT 0,
     total_sol_in       REAL NOT NULL DEFAULT 0.0,
+    -- SOL RECOVERED during the curve. 71.7% of curve buyers sell before migration, so
+    -- total_sol_in alone is gross spend, not cost, and treating it as a loss overstates
+    -- it badly. Its absence is why the TEAM's payoff was uncomputable (#28) — the sells
+    -- were already parsed and only their count kept. Forward-only: historical rows
+    -- cannot be recovered once the BC tx window has closed.
+    total_sol_out      REAL NOT NULL DEFAULT 0.0,
     accumulation_style TEXT CHECK (accumulation_style IN ('sniped','gradual','single',NULL)),
     PRIMARY KEY (token_mint, wallet_address)
 );
@@ -432,7 +438,17 @@ CREATE TABLE IF NOT EXISTS wallet_graph (
     CHECK (wallet_a < wallet_b)
 );
 
-CREATE INDEX IF NOT EXISTS idx_wg_a ON wallet_graph(wallet_a);
+-- idx_wg_a is GONE and must not come back: the PRIMARY KEY (wallet_a, wallet_b)
+-- already leads with wallet_a, so an index on wallet_a alone was strictly redundant.
+-- Dropped 2026-08-24, measured at 1.28 GB on 23.6M rows. Verified rather than assumed:
+-- team_memory.graph_hits_for_cluster is the only reader, and its
+-- "WHERE (wallet_a IN (...) OR wallet_b IN (...))" plan went from
+--   MULTI-INDEX OR: idx_wg_a + idx_wg_b
+-- to
+--   MULTI-INDEX OR: sqlite_autoindex_wallet_graph_1 + idx_wg_b
+-- with identical result rows and no change in steady-state time (~2.2 ms).
+-- idx_wg_b IS load-bearing — it serves the wallet_b half of that OR, which no
+-- other index covers. Do not "symmetrically" drop it.
 CREATE INDEX IF NOT EXISTS idx_wg_b ON wallet_graph(wallet_b);
 
 -- ── cex_hotwallets ────────────────────────────────────────────────────────────
@@ -551,6 +567,13 @@ CREATE TABLE IF NOT EXISTS team_members (
     score         REAL NOT NULL,
     is_member     INTEGER NOT NULL DEFAULT 0 CHECK (is_member IN (0,1)),
     evidence_json TEXT NOT NULL DEFAULT '{}',   -- {overlap, coord, coord_edges, funding, slot_offset...}
+    -- HOW WELL EVIDENCED, additive to is_member and never a substitute for it:
+    -- A_PROVEN (creator-funded, or funded in the same tx as another member — proof of
+    -- common control), B_STRONG (shared funder under the fanout cap, or a same-block
+    -- bundle edge), C_BEHAVIOURAL (bought and held; indistinguishable from patient
+    -- retail). 78.7% of members are admitted on the behavioural criterion alone, so
+    -- any claim about "the team" should say which tier it means. See team_evidence.py.
+    evidence_tier TEXT,
     computed_at   INTEGER NOT NULL,
     PRIMARY KEY (token_mint, wallet)
 );
@@ -681,7 +704,13 @@ CREATE TABLE IF NOT EXISTS coin_trajectory (
     time_to_team_exit_s REAL,        -- LEADING indicator (team exits ~3min before collapse)
     team_leads_collapse INTEGER,     -- did the team get out first? (64% of the time)
     n_price_points      INTEGER NOT NULL DEFAULT 0,
-    tape_span_s         REAL         -- how far the tape actually observes (censoring)
+    tape_span_s         REAL,        -- how far the tape actually observes (censoring)
+    -- The team's REVEALED STRATEGY: highest sustained multiple allowed before their
+    -- first sell. Behaviour, not stated intent. NULL only when no team exit was
+    -- observed -- an instant dumper reads 1.0, never NULL, or the distribution would
+    -- be biased upward precisely where the mass is (69% sit below 1.2x).
+    -- Post-graduation OUTCOME data: a label, never a feature.
+    revealed_target_multiple REAL
 );
 
 -- ── team_dump_alerts ──────────────────────────────────────────────────────────
@@ -846,6 +875,11 @@ CREATE TABLE IF NOT EXISTS wallet_edges (
     PRIMARY KEY (token_mint, phase, wallet_a, wallet_b, edge_type),
     CHECK (wallet_a < wallet_b)             -- coordination._pair guarantees this
 );
-CREATE INDEX IF NOT EXISTS idx_wallet_edges_a ON wallet_edges(wallet_a);
-CREATE INDEX IF NOT EXISTS idx_wallet_edges_b ON wallet_edges(wallet_b);
+-- One pair index, not three. Measured 2026-08-23 on 75.4M rows: the indexes on
+-- this table totalled 33.5 GB against 13.1 GB of data, and single-column indexes on
+-- wallet_a and wallet_b cost 9.3 GB of that. idx_wallet_edges_pair leads with
+-- wallet_a, so an index on wallet_a alone was strictly redundant; nothing queries
+-- by wallet_b. Both rebuild in minutes if a wallet-centric query ever needs them.
+CREATE INDEX IF NOT EXISTS idx_wallet_edges_pair
+    ON wallet_edges(wallet_a, wallet_b, edge_type);
 CREATE INDEX IF NOT EXISTS idx_wallet_edges_type ON wallet_edges(edge_type, phase);

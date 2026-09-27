@@ -47,6 +47,13 @@ class BcAccumulation:
     bc_sell_count: int
     total_sol_in: float
     accumulation_style: str | None   # "sniped" | "gradual" | "single" | None
+    # SOL RECOVERED during the curve. Without it a wallet's curve PnL is gross spend,
+    # which is not its cost — 71.7% of curve buyers sell before migration, so treating
+    # total_sol_in as their loss overstates it by an unknown and large amount. This is
+    # the missing leg that made the team's payoff uncomputable in NEGATIVE_RESULTS #28;
+    # the sells were already parsed here and only their COUNT was being kept.
+    # Defaulted so it must come last, and so old callers keep working.
+    total_sol_out: float = 0.0
 
 
 # ── pure functions ─────────────────────────────────────────────────────────────
@@ -63,6 +70,7 @@ def classify_accumulation(
     buys = [s for s in wallet_swaps if s.side == "buy"]
     sells = [s for s in wallet_swaps if s.side == "sell"]
     total_sol_in = round(sum(s.sol_amount for s in buys), 4)
+    total_sol_out = round(sum(s.sol_amount for s in sells), 4)
 
     first_buy_offset: float | None = None
     if buys:
@@ -86,6 +94,7 @@ def classify_accumulation(
         bc_buy_count=len(buys),
         bc_sell_count=len(sells),
         total_sol_in=total_sol_in,
+        total_sol_out=total_sol_out,
         accumulation_style=style,
     )
 
@@ -168,19 +177,22 @@ def upsert_bc_accumulation(conn, token_mint: str, profiles: dict[str, BcAccumula
         (
             token_mint, p.wallet, p.first_buy_offset_s,
             p.bc_buy_count, p.bc_sell_count, p.total_sol_in, p.accumulation_style,
+            p.total_sol_out,
         )
         for p in profiles.values()
     ]
     conn.executemany(
         """INSERT INTO bc_accumulation
                (token_mint, wallet_address, first_buy_offset_s,
-                bc_buy_count, bc_sell_count, total_sol_in, accumulation_style)
-           VALUES (?, ?, ?, ?, ?, ?, ?)
+                bc_buy_count, bc_sell_count, total_sol_in, accumulation_style,
+                total_sol_out)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(token_mint, wallet_address) DO UPDATE SET
                first_buy_offset_s = excluded.first_buy_offset_s,
                bc_buy_count       = excluded.bc_buy_count,
                bc_sell_count      = excluded.bc_sell_count,
                total_sol_in       = excluded.total_sol_in,
+               total_sol_out      = excluded.total_sol_out,
                accumulation_style = excluded.accumulation_style""",
         rows,
     )
